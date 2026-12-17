@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imazighen ⵣ — The Free People of North Africa</title>
+<meta name="description" content="Imazighen — the indigenous nations of North Africa. Tamazight, Tifinagh, Tamazgha: history, script, culture and Yennayer, the Amazigh New Year.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306090f'/%3E%3Cpath d='M18 12h28v9H30v22h16v9H18v-9h16V21H18z' fill='%23ff6b5e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..700&family=Noto+Sans+Tifinagh&family=Noto+Sans+Arabic:wght@300..700&family=Noto+Kufi+Arabic:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   IMAZIGHEN — design system
+   Palette drawn from the Amazigh flag:
+   blue = sea · green = mountains · yellow = desert · red = yaz
+   ============================================================ */
+
+:root{
+  --bg:        #06090f;
+  --bg2:       #0a0f1a;
+  --ink:       #eef1f7;
+  --muted:     #97a1b3;
+  --muted2:    #5c6678;
+  --line:      rgba(255,255,255,.08);
+  --blue:      #5aa2ff;
+  --green:     #45d6a0;
+  --yellow:    #ffc94d;
+  --red:       #ff6b5e;
+  --f-display: 'Fraunces', Georgia, serif;
+  --f-ui:      'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --f-tf:      'Noto Sans Tifinagh', 'Space Grotesk', sans-serif;
+  --ease:      cubic-bezier(.22,.8,.26,.99);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:110px}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-ui);
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:rgba(255,201,77,.28);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#070b12}
+::-webkit-scrollbar-thumb{background:#1c2636;border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:#2b3850}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{display:block;max-width:100%}
+.tf{font-family:var(--f-tf)}
+
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* ---------- atmosphere layers ---------- */
+.noise{
+  position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.spotlight{
+  position:fixed;top:0;left:0;z-index:1;pointer-events:none;
+  width:52vw;height:52vw;border-radius:50%;
+  background:radial-gradient(circle, rgba(90,162,255,.10), rgba(255,201,77,.05) 42%, transparent 66%);
+  transform:translate(-50%,-50%);will-change:transform;
+}
+.progress{
+  position:fixed;top:0;left:0;height:2px;width:0;z-index:200;
+  background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow),var(--red));
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:16px;left:0;right:0;z-index:100;
+  display:flex;justify-content:center;pointer-events:none;
+  transition:transform .45s var(--ease), opacity .45s var(--ease);
+}
+.nav.hide{transform:translateY(-160%);opacity:0}
+.nav-pill{
+  pointer-events:auto;display:flex;align-items:center;gap:30px;
+  padding:11px 24px;border-radius:999px;
+  background:rgba(8,11,18,.55);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid var(--line);
+  box-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.brand-yaz{color:var(--red);font-size:19px;line-height:1}
+.nav-links{display:flex;gap:24px}
+.nav-links a{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  position:relative;transition:color .25s;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-5px;height:1px;width:100%;
+  background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  font-size:12px;font-weight:600;letter-spacing:.06em;
+  padding:9px 16px;border-radius:999px;color:#0a0f1a;
+  background:linear-gradient(100deg,var(--yellow),var(--red));
+  transition:transform .3s var(--ease), box-shadow .3s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,107,94,.35)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  overflow:hidden;text-align:center;padding:140px 0 90px;
+}
+.aurora{position:absolute;inset:0;z-index:0;filter:blur(90px);pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
+.a1{width:52vw;height:52vw;left:-12vw;top:-14vh;background:rgba(90,162,255,.20)}
+.a2{width:44vw;height:44vw;right:-10vw;top:6vh;background:rgba(69,214,160,.14);animation-delay:-8s}
+.a3{width:36vw;height:36vw;left:16vw;bottom:-16vh;background:rgba(255,201,77,.12);animation-delay:-16s}
+@keyframes drift{to{transform:translate(7vw,5vh) scale(1.18)}}
+
+#glyphs{position:absolute;inset:0;z-index:1;pointer-events:none}
+.watermark{
+  position:absolute;z-index:1;right:-7vw;top:50%;transform:translateY(-52%);
+  font-size:min(56vw,680px);line-height:1;user-select:none;pointer-events:none;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.075);
+}
+.hero-inner{position:relative;z-index:2}
+.hero-tifinagh{
+  font-size:clamp(17px,2.3vw,25px);letter-spacing:.55em;text-indent:.55em;
+  margin-bottom:22px;
+  background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1{
+  font-family:var(--f-display);font-weight:470;
+  font-size:clamp(2.9rem,7.2vw,6rem);line-height:1.02;letter-spacing:-.015em;
+  max-width:17ch;margin-inline:auto;text-wrap:balance;
+}
+.hero h1 em{
+  font-style:italic;font-weight:500;
+  background:linear-gradient(100deg,var(--yellow),var(--red));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{margin:24px auto 0;max-width:60ch;color:var(--muted);font-size:clamp(15px,1.55vw,17.5px);line-height:1.75;text-wrap:balance}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-sub em{color:var(--yellow);font-style:italic}
+.hero-cta{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 26px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:.02em;
+  transition:transform .3s var(--ease), box-shadow .3s, border-color .3s, background .3s;
+}
+.btn-primary{background:var(--ink);color:#0a0f1a}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(238,241,247,.16)}
+.btn-ghost{
+  border:1px solid var(--line);color:var(--ink);
+  background:rgba(255,255,255,.03);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.btn-ghost .tf{color:var(--red);font-size:16px}
+.btn-ghost:hover{transform:translateY(-3px);border-color:rgba(255,107,94,.55);box-shadow:0 14px 34px rgba(255,107,94,.14)}
+
+/* marquee */
+.marquee{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  padding:16px 0;border-top:1px solid var(--line);
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);
+}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:marquee 34s linear infinite}
+.marquee-track span{
+  display:inline-flex;align-items:center;gap:12px;white-space:nowrap;
+  font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted2);
+}
+.marquee-track .tf{font-size:15px}
+.marquee-track span:nth-child(4n+1) i{color:var(--blue)}
+.marquee-track span:nth-child(4n+2) i{color:var(--green)}
+.marquee-track span:nth-child(4n+3) i{color:var(--yellow)}
+.marquee-track span:nth-child(4n) i{color:var(--red)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- stats ---------- */
+.stats{position:relative;z-index:2;padding:96px 0 30px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.stat{border:1px solid var(--line);border-radius:22px;padding:30px 28px;background:rgba(255,255,255,.025);transition:border-color .3s, transform .3s var(--ease)}
+.stat:hover{border-color:rgba(255,201,77,.35);transform:translateY(-4px)}
+.stat .num{font-family:var(--f-display);font-size:clamp(2.5rem,4.2vw,3.6rem);font-weight:500;line-height:1;
+  background:linear-gradient(180deg,#fff 30%,#8f99ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .num b{font-size:.5em;color:var(--yellow);-webkit-text-fill-color:var(--yellow);margin-left:2px;font-weight:600}
+.stat p{margin-top:12px;color:var(--muted);font-size:13.5px;line-height:1.55;max-width:26ch}
+
+/* ---------- section commons ---------- */
+.sec{position:relative;z-index:2;padding:120px 0 40px}
+.sec-head{max-width:760px;margin-bottom:64px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:11.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:22px;
+}
+.kicker::before{content:'';width:30px;height:1px;background:linear-gradient(90deg,var(--yellow),transparent)}
+.kicker b{
+  font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--yellow);
+  -webkit-text-fill-color:var(--yellow);
+}
+.sec-head h2{
+  font-family:var(--f-display);font-weight:480;letter-spacing:-.01em;
+  font-size:clamp(2.3rem,4.8vw,3.9rem);line-height:1.06;text-wrap:balance;
+}
+.lead{margin-top:20px;color:var(--muted);font-size:16.5px;line-height:1.75;text-wrap:pretty}
+
+.divider{
+  height:30px;margin:70px auto 0;width:min(1180px,92vw);opacity:.8;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cpath d='M0 14 L14 2 L28 14 L42 2 L56 14' fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1.5'/%3E%3Crect x='26' y='19' width='4.2' height='4.2' fill='%23ffc94d' fill-opacity='.55' transform='rotate(45 28.1 21.1)'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;background-position:center;
+}
+
+/* ---------- origins ---------- */
+.origins-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.prose p{color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:20px;text-wrap:pretty}
+.prose strong{color:var(--ink);font-weight:600}
+.prose-note{
+  border:1px solid var(--line);border-left:3px solid var(--red);
+  border-radius:16px;padding:20px 22px;font-size:14.5px !important;
+  background:rgba(255,107,94,.05);
+}
+.prose-note .tf{color:var(--red);font-size:20px;margin-right:6px;vertical-align:-2px}
+.timeline{position:relative;padding-left:34px}
+.timeline::before{
+  content:'';position:absolute;left:8px;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--line) 8% 92%,transparent);
+}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:'';position:absolute;left:-30px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:var(--c,var(--yellow));
+  box-shadow:0 0 0 4px rgba(255,255,255,.05), 0 0 14px var(--c,var(--yellow));
+}
+.tl-year{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c,var(--yellow))}
+.tl-item h3{font-family:var(--f-display);font-weight:520;font-size:21px;margin:7px 0 6px}
+.tl-item p{color:var(--muted);font-size:14.5px;line-height:1.7;max-width:52ch}
+
+/* ---------- script ---------- */
+.script-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:64px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{
+  font-size:12px;font-weight:600;letter-spacing:.05em;
+  padding:8px 14px;border-radius:999px;color:var(--muted);
+  border:1px solid var(--line);background:rgba(255,255,255,.03);
+}
+.tool{
+  position:relative;border:1px solid var(--line);border-radius:26px;padding:30px;
+  background:linear-gradient(155deg, rgba(90,162,255,.09), rgba(69,214,160,.06) 42%, rgba(255,201,77,.06));
+  box-shadow:0 24px 70px rgba(0,0,0,.35);
+}
+.tool-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.tool-yaz{color:var(--red);font-size:30px;line-height:1}
+.tool-head h3{font-family:var(--f-display);font-weight:520;font-size:21px}
+.tool-head p{color:var(--muted);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+#tfInput{
+  width:100%;padding:16px 18px;border-radius:14px;font-size:16px;font-family:var(--f-ui);
+  color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);outline:none;
+  transition:border-color .3s, box-shadow .3s;
+}
+#tfInput:focus{border-color:rgba(255,201,77,.55);box-shadow:0 0 0 4px rgba(255,201,77,.10)}
+#tfInput::placeholder{color:var(--muted2)}
+.tf-out{
+  margin-top:22px;min-height:76px;font-size:clamp(2.4rem,4.5vw,3.4rem);line-height:1.25;
+  background:linear-gradient(100deg,var(--blue),var(--green),var(--yellow));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  word-break:break-all;
+}
+.tf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;min-height:34px}
+.tf-chips span{
+  display:inline-flex;align-items:baseline;gap:7px;
+  padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+}
+.tf-chips .g{font-size:17px;color:var(--ink)}
+.tf-chips .l{font-size:11px;color:var(--muted2)}
+.btn-copy{
+  margin-top:18px;padding:11px 20px;border-radius:999px;cursor:pointer;
+  font-family:var(--f-ui);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);
+  transition:background .3s, border-color .3s, transform .3s var(--ease);
+}
+.btn-copy:hover{background:rgba(255,255,255,.1);border-color:rgba(69,214,160,.5);transform:translateY(-2px)}
+.btn-copy.ok{border-color:rgba(69,214,160,.6);color:var(--green)}
+
+.alphabet{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;
+  border:1px solid var(--line);border-radius:24px;padding:22px;background:rgba(255,255,255,.02);
+}
+.tile{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  aspect-ratio:1/1;border-radius:16px;border:1px solid transparent;
+  transition:border-color .3s, background .3s, transform .3s var(--ease);
+}
+.tile:hover{border-color:var(--line);background:rgba(255,255,255,.04);transform:translateY(-3px)}
+.tile .g{font-size:29px;line-height:1.1}
+.tile:hover .g{color:var(--yellow)}
+.tile .lat{font-size:12px;color:var(--muted);font-weight:600}
+.tile .nm{font-size:10px;color:var(--muted2)}
+
+/* ---------- cards / bento ---------- */
+.card{
+  position:relative;border:1px solid var(--line);border-radius:24px;
+  background:rgba(255,255,255,.025);
+  padding:28px;overflow:hidden;
+  transition:border-color .35s, transform .35s var(--ease), box-shadow .35s, background .35s;
+  transform-style:preserve-3d;
+}
+.card:hover{
+  border-color:color-mix(in srgb, var(--c, var(--yellow)) 55%, transparent);
+  background:rgba(255,255,255,.045);
+  box-shadow:0 22px 60px color-mix(in srgb, var(--c, var(--yellow)) 14%, transparent);
+}
+.card-ic{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  margin-bottom:18px;color:var(--c,var(--yellow));
+  background:color-mix(in srgb, var(--c, var(--yellow)) 12%, transparent);
+  border:1px solid color-mix(in srgb, var(--c, var(--yellow)) 25%, transparent);
+}
+.card-ic svg{width:24px;height:24px}
+.card-ic.tf{font-size:24px}
+.card h3{font-family:var(--f-display);font-weight:520;font-size:22px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.7;text-wrap:pretty}
+.card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.card-tags span{
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 11px;border-radius:999px;color:var(--muted);
+  border:1px solid var(--line);background:rgba(0,0,0,.25);
+}
+.card::after{ /* woven corner motif */
+  content:'';position:absolute;top:0;right:0;width:110px;height:56px;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 14 L14 2 L28 14' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  -webkit-mask-image:radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 75%);
+  mask-image:radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 75%);
+}
+.tag{
+  display:inline-block;margin-top:16px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--yellow);border:1px solid rgba(255,201,77,.3);border-radius:999px;padding:6px 12px;background:rgba(255,201,77,.07);
+}
+.culture-grid .tag{margin-top:0;align-self:flex-start}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(190px,auto);gap:14px}
+.b1{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column}
+.b2{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column}
+.b3,.b4,.b5{grid-column:span 2}
+.b6,.b7{grid-column:span 3}
+.b1 p,.b2 p{max-width:44ch}
+.b1 .card-tags{margin-top:auto}
+
+.culture-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.culture-grid .card{display:flex;flex-direction:column}
+.culture-grid .card p{flex:1}
+
+/* ---------- yennayer ---------- */
+.yn-wrap{text-align:center}
+.yn-glyph{
+  font-size:clamp(3.4rem,9vw,7.5rem);line-height:1.15;letter-spacing:.08em;margin:8px 0 6px;
+  background:linear-gradient(100deg,var(--yellow) 10%,var(--red) 55%,var(--blue) 110%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.yn-year{
+  font-family:var(--f-display);font-style:italic;
+  background:linear-gradient(100deg,var(--yellow),var(--red));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.yn-wrap .lead{margin-inline:auto;max-width:66ch}
+.countdown{display:flex;align-items:center;justify-content:center;gap:14px;margin:52px 0 18px;flex-wrap:wrap}
+.cd-box{
+  min-width:96px;padding:20px 14px;border-radius:20px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.cd-box b{
+  display:block;font-family:var(--f-display);font-weight:520;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff 25%,#8f99ad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cd-box span{display:block;margin-top:8px;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted2)}
+.cd-sep{color:var(--muted2);font-size:22px;transform:translateY(-8px)}
+.yn-date{color:var(--muted);font-size:14.5px}
+.yn-date strong{color:var(--yellow)}
+.yn-date em{color:var(--muted2)}
+.yn-date .tf{color:var(--green);font-size:16px}
+
+/* ---------- greats rail ---------- */
+.rail-wrap{position:relative}
+.rail{
+  display:flex;gap:14px;overflow-x:auto;padding:6px 4px 22px;
+  scroll-snap-type:x mandatory;scrollbar-width:thin;
+}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-track{background:transparent}
+.rail::-webkit-scrollbar-thumb{background:#1c2636;border-radius:6px}
+.g-card{
+  flex:0 0 300px;scroll-snap-align:start;
+  border:1px solid var(--line);border-radius:24px;padding:26px;
+  background:rgba(255,255,255,.025);
+  transition:border-color .3s, transform .3s var(--ease), background .3s;
+}
+.g-card:hover{transform:translateY(-5px);border-color:rgba(255,201,77,.4);background:rgba(255,255,255,.045)}
+.g-idx{font-size:44px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18)}
+.g-card h3{font-family:var(--f-display);font-weight:520;font-size:22px;margin:14px 0 4px}
+.g-era{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
+.g-card p{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.65}
+.rail-hint{text-align:right;color:var(--muted2);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+
+/* ---------- footer ---------- */
+.footer{position:relative;z-index:2;padding:120px 0 56px;text-align:center}
+.foot-inner{display:flex;flex-direction:column;align-items:center}
+.flag{
+  position:relative;width:min(300px,64vw);aspect-ratio:3/2;border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.09);
+}
+.flag i{flex:1}
+.fb-blue{background:#4a8dd9}.fb-green{background:#43a06b}.fb-yellow{background:#eec14e}
+.flag-yaz{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:clamp(56px,12vw,84px);color:#d64545;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.85)) drop-shadow(0 -1px 0 rgba(255,255,255,.85))
+         drop-shadow(1px 0 0 rgba(255,255,255,.85)) drop-shadow(-1px 0 0 rgba(255,255,255,.85));
+}
+.foot-quote{margin-top:44px;font-family:var(--f-display);font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:460}
+.foot-quote em{font-style:italic;background:linear-gradient(100deg,var(--yellow),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-sub{margin-top:14px;color:var(--muted);font-size:15px}
+.foot-cred{margin-top:38px;color:var(--muted2);font-size:12.5px;letter-spacing:.02em}
+.foot-cred .tf{color:var(--red)}
+.foot-cred a{color:var(--muted);border-bottom:1px solid var(--line);transition:color .3s}
+.foot-cred a:hover{color:var(--yellow)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease), transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.reveal[data-d="1"]{--i:1}.reveal[data-d="2"]{--i:2}.reveal[data-d="3"]{--i:3}
+.reveal[data-d="4"]{--i:4}.reveal[data-d="5"]{--i:5}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .origins-grid{grid-template-columns:1fr;gap:52px}
+  .script-grid{grid-template-columns:1fr;gap:40px}
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
+  .b1,.b2,.b3,.b4,.b5,.b6,.b7{grid-column:span 2;grid-row:auto}
+  .culture-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .nav-links{display:none}
+  .nav-pill{gap:18px;padding:10px 18px}
+  .hero{padding-top:120px}
+  .watermark{font-size:78vw;right:-16vw;opacity:.8}
+  .bento{grid-template-columns:1fr}
+  .b1,.b2,.b3,.b4,.b5,.b6,.b7{grid-column:span 1}
+  .culture-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .stat{padding:22px 18px}
+  .countdown{gap:8px}
+  .cd-box{min-width:74px;padding:16px 10px}
+  .cd-sep{display:none}
+  .g-card{flex-basis:260px}
+  .sec{padding:90px 0 30px}
+}
+
+/* ---------- language switcher ---------- */
+.lang{position:relative}
+.lang-btn{
+  display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;cursor:pointer;
+  font-family:var(--f-ui);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  transition:color .3s,border-color .3s,background .3s;
+}
+.lang-btn svg{width:15px;height:15px}
+.lang-btn:hover{color:var(--ink);border-color:rgba(255,201,77,.4);background:rgba(255,255,255,.07)}
+.lang-caret{font-size:10px;transition:transform .3s var(--ease)}
+.lang.open .lang-caret{transform:rotate(180deg)}
+.lang-menu{
+  position:absolute;top:calc(100% + 12px);right:0;min-width:196px;padding:8px;border-radius:18px;
+  background:rgba(10,14,22,.92);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+  border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55);
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s;z-index:150;
+}
+.lang.open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-menu button{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:10px 14px;border-radius:12px;cursor:pointer;
+  font-family:var(--f-ui);font-size:13.5px;color:var(--muted);background:none;border:none;
+  transition:background .25s,color .25s;
+}
+.lang-menu button:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.lang-menu button.active{color:var(--yellow);background:rgba(255,201,77,.08)}
+.lang-menu button.active::after{content:'ⵣ';margin-left:auto;color:var(--red);font-family:var(--f-tf)}
+body.lang-switching main,body.lang-switching .footer{opacity:.2}
+main,.footer{transition:opacity .22s ease}
+
+/* ---------- card photography ---------- */
+.card-img{position:absolute;inset:0;z-index:0}
+.card-img img{width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.9) contrast(1.05)}
+.card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,9,15,.93) 18%,rgba(6,9,15,.32) 62%,rgba(6,9,15,.62))}
+.has-img h3,.has-img p,.has-img .card-tags,.has-img .card-ic{position:relative;z-index:1}
+
+/* ---------- active nav link ---------- */
+.nav-links a.active{color:var(--ink)}
+.nav-links a.active::after{transform:scaleX(1)}
+
+/* ---------- Tamazight mode (Tifinagh UI) ---------- */
+body.lang-zgh{font-family:'Noto Sans Tifinagh','Space Grotesk',sans-serif}
+body.lang-zgh .hero h1,body.lang-zgh .sec-head h2,body.lang-zgh .card h3,body.lang-zgh .tl-item h3,
+body.lang-zgh .tool-head h3,body.lang-zgh .g-card h3,body.lang-zgh .foot-quote,
+body.lang-zgh .stat .num,body.lang-zgh .cd-box b,body.lang-zgh .yn-year,body.lang-zgh .kicker b{
+  font-family:'Noto Sans Tifinagh',serif;font-weight:400;letter-spacing:0}
+body.lang-zgh .hero h1{font-size:clamp(2.1rem,5.4vw,4.4rem);line-height:1.25}
+body.lang-zgh .sec-head h2{line-height:1.35}
+body.lang-zgh .yn-glyph{letter-spacing:.04em}
+body.lang-zgh .lead,body.lang-zgh .prose p,body.lang-zgh .card p{font-size:14.5px;line-height:1.85}
+body.lang-zgh .hero-sub{font-size:15px;line-height:1.9}
+body.lang-zgh .kicker,body.lang-zgh .tl-year,body.lang-zgh .g-era,body.lang-zgh .cd-box span,body.lang-zgh .marquee-track span{letter-spacing:.12em}
+
+/* ---------- Arabic mode (RTL + Arabic fonts) ---------- */
+body.lang-ar{font-family:'Noto Sans Arabic','Space Grotesk',sans-serif}
+body.lang-ar .hero h1,body.lang-ar .sec-head h2,body.lang-ar .card h3,body.lang-ar .tl-item h3,
+body.lang-ar .tool-head h3,body.lang-ar .g-card h3,body.lang-ar .foot-quote,body.lang-ar .yn-year{
+  font-family:'Noto Kufi Arabic',sans-serif;font-weight:500;letter-spacing:0}
+body.lang-ar .hero h1{font-size:clamp(2.5rem,6.2vw,5.2rem);line-height:1.24}
+body.lang-ar .sec-head h2{line-height:1.32}
+body.lang-ar .lead,body.lang-ar .prose p,body.lang-ar .card p,body.lang-ar .tl-item p,body.lang-ar .hero-sub{line-height:1.95}
+body.lang-ar .kicker,body.lang-ar .tl-year,body.lang-ar .g-era,body.lang-ar .card-tags span,body.lang-ar .tag,body.lang-ar .cd-box span,body.lang-ar .marquee-track span,body.lang-ar .rail-hint{letter-spacing:.06em}
+
+/* ---------- RTL fixes ---------- */
+[dir="rtl"] .timeline{padding-left:0;padding-right:34px}
+[dir="rtl"] .timeline::before{left:auto;right:8px}
+[dir="rtl"] .tl-item::before{left:auto;right:-30px}
+[dir="rtl"] .prose-note{border-left:0;border-right:3px solid var(--red)}
+[dir="rtl"] .prose-note .tf{margin-right:0;margin-left:6px}
+[dir="rtl"] .watermark{right:auto;left:-7vw}
+[dir="rtl"] .kicker::before{background:linear-gradient(270deg,var(--yellow),transparent)}
+[dir="rtl"] .lang-menu{right:auto;left:0}
+[dir="rtl"] .card::after{right:auto;left:0;-webkit-mask-image:radial-gradient(120% 120% at 0% 0%, #000 30%, transparent 75%);mask-image:radial-gradient(120% 120% at 0% 0%, #000 30%, transparent 75%)}
+[dir="rtl"] .rail-hint{text-align:left}
+
+@media (max-width:640px){
+  .nav-cta{display:none}
+  .lang-menu{right:-60px}
+  [dir="rtl"] .lang-menu{left:-60px}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .aurora i,.marquee-track{animation:none !important}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <nav class="nav-pill" aria-label="Main">
+    <a class="brand" href="#top"><span class="tf brand-yaz">ⵣ</span><span class="brand-word">Imazighen</span></a>
+    <div class="nav-links">
+      <a href="#origins" data-i18n="nav.origins">Origins</a>
+      <a href="#script" data-i18n="nav.script">Script</a>
+      <a href="#tamazgha" data-i18n="nav.tamazgha">Tamazgha</a>
+      <a href="#culture" data-i18n="nav.culture">Culture</a>
+      <a href="#yennayer" data-i18n="nav.yennayer">Yennayer</a>
+      <a href="#greats" data-i18n="nav.greats">Greats</a>
+    </div>
+    <a class="nav-cta" href="#script" data-i18n="nav.cta">Write in Tifinagh</a>
+    <div class="lang" id="langBox">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.5 4 5.4 4 9s-1.3 6.5-4 9c-2.7-2.5-4-5.4-4-9s1.3-6.5 4-9z"/></svg>
+        <span id="langCur">EN</span><span class="lang-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language">
+        <button type="button" role="option" data-lang="en">English</button>
+        <button type="button" role="option" data-lang="tmz"><span class="tf">ⵜⴰⵎⴰⵣⵉⵖⵜ</span></button>
+        <button type="button" role="option" data-lang="fr">Français</button>
+        <button type="button" role="option" data-lang="ar">العربية</button>
+        <button type="button" role="option" data-lang="es">Español</button>
+        <button type="button" role="option" data-lang="tr">Türkçe</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="top">
+    <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+    <canvas id="glyphs" aria-hidden="true"></canvas>
+    <div class="watermark tf" aria-hidden="true">ⵣ</div>
+
+    <div class="hero-inner wrap">
+      <p class="hero-tifinagh tf reveal">ⵉⵎⴰⵣⵉⵖⴻⵏ</p>
+      <h1 class="reveal" data-d="1" data-i18n="hero.h1">The <em>free</em> people of North Africa</h1>
+      <p class="hero-sub reveal" data-d="2" data-i18n="hero.sub">Imazighen — the indigenous nations of North Africa. Their tongue is <strong>Tamazight</strong>, their script <strong>Tifinagh</strong>, their homeland <strong>Tamazgha</strong>: from the Atlantic to the oasis of Siwa, from the High Atlas to the deep Sahara. <em>Amazigh</em> means “a free and noble human being”.</p>
+      <div class="hero-cta reveal" data-d="3">
+        <a class="btn btn-primary" href="#origins" data-i18n="hero.cta1">Begin the journey ↓</a>
+        <a class="btn btn-ghost" href="#script" id="ctaScript"><span class="tf">ⵣ</span><span data-i18n="hero.cta2">&nbsp;Write your name in Tifinagh</span></a>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </section>
+
+  <!-- ======================= STATS ======================= -->
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat reveal"><div class="num"><span data-count="10000">0</span><b>+</b></div><p data-i18n="stat1">years of Amazigh presence in North Africa</p></div>
+      <div class="stat reveal" data-d="1"><div class="num"><span data-count="30">0</span><b>M</b></div><p data-i18n="stat2">Tamazight speakers — estimates run from 25M to 40M</p></div>
+      <div class="stat reveal" data-d="2"><div class="num"><span data-count="2500">0</span><b>+</b></div><p data-i18n="stat3">years of the Tifinagh script, carved in stone</p></div>
+      <div class="stat reveal" data-d="3"><div class="num"><span data-count="10">0</span><b>+</b></div><p data-i18n="stat4">countries &amp; islands across Tamazgha</p></div>
+    </div>
+  </section>
+
+  <!-- ======================= ORIGINS ======================= -->
+  <section class="sec" id="origins">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="or.k"><b>01</b> Origins</span>
+        <h2 data-i18n="or.h2">Older than every empire that crossed the sand.</h2>
+        <p class="lead" data-i18n="or.lead">Phoenicians, Romans, Vandals, Byzantines, Arabs, French — the sea-lanes and caravan roads of North Africa brought wave after wave of empire to Amazigh shores. The Imazighen remained.</p>
+      </div>
+
+      <div class="origins-grid">
+        <div class="prose reveal">
+          <p data-i18n="or.p1"><strong>Amazigh</strong> (plural <strong>Imazighen</strong>) translates as “free and noble people” — a name carried long before the outside world knew them as “Berbers”, a label borrowed through Greek and Latin <em>barbaros</em>. They call their vast homeland <strong>Tamazgha</strong>: the oases of the Nile’s edge, the Atlas ranges, the Saharan plains, and the Atlantic islands where the Guanches once lived.</p>
+          <p data-i18n="or.p2">In antiquity their kings built Numidia and Mauretania; queens like Dihya held the Aurès mountains against armies from Damascus; scholars born in Amazigh towns wrote some of the earliest pages of Christian and Islamic philosophy. And much of what the world calls “Moorish” — from Marrakesh to the artisans of the Alhambra — was carried on Amazigh shoulders.</p>
+          <p class="prose-note" data-i18n="or.note"><span class="tf">ⵣ</span> The yaz on the Amazigh flag stands for the free man. Blue for the sea, green for the mountains, yellow for the desert — and red for the free people at the heart of them all.</p>
+        </div>
+
+        <div class="timeline reveal" data-d="1">
+          <div class="tl-item" style="--c:var(--yellow)"><span class="tl-year">c. 950 BC</span><h3 data-i18n="tl1t">A pharaoh of Amazigh blood</h3><p data-i18n="tl1p">Sheshonq I, a chief of the Mashwesh, takes the throne of Egypt and founds the 22nd Dynasty — the traditional epoch of the Amazigh calendar.</p></div>
+          <div class="tl-item" style="--c:var(--blue)"><span class="tl-year">202 BC</span><h3 data-i18n="tl2t">Masinissa unites Numidia</h3><p data-i18n="tl2p">After Zama, the cavalry king of the Massylii forges the first great Amazigh kingdom, in what is now eastern Algeria.</p></div>
+          <div class="tl-item" style="--c:var(--green)"><span class="tl-year">25 BC</span><h3 data-i18n="tl3t">Juba II, the scholar-king</h3><p data-i18n="tl3p">Rome crowns him king of Mauretania; he answers with libraries, geography and voyages to the Canaries.</p></div>
+          <div class="tl-item" style="--c:var(--red)"><span class="tl-year">4th c. AD</span><h3 data-i18n="tl4t">Tin Hinan crosses the desert</h3><p data-i18n="tl4p">The legendary matriarch of the Tuareg reaches the Hoggar mountains. Her monumental tomb at Abalessa still stands.</p></div>
+          <div class="tl-item" style="--c:var(--yellow)"><span class="tl-year">c. 690–703</span><h3 data-i18n="tl5t">Dihya, queen of the Aurès</h3><p data-i18n="tl5p">The Kahina — “the seer” — commands the resistance against the Umayyad conquest from her fastness in eastern Algeria.</p></div>
+          <div class="tl-item" style="--c:var(--blue)"><span class="tl-year">1062</span><h3 data-i18n="tl6t">Marrakesh is founded</h3><p data-i18n="tl6p">Yusuf ibn Tashfin of the Almoravids builds the capital that will rule from the Senegal river to the Ebro.</p></div>
+          <div class="tl-item" style="--c:var(--green)"><span class="tl-year">2011</span><h3 data-i18n="tl7t">Tamazight becomes official</h3><p data-i18n="tl7p">Morocco’s constitution names Tamazight an official language of the state; Algeria follows in 2016.</p></div>
+          <div class="tl-item" style="--c:var(--red)"><span class="tl-year">2024</span><h3 data-i18n="tl8t">Yennayer, a national holiday</h3><p data-i18n="tl8p">The Amazigh New Year becomes an official holiday in Morocco, as it has been in Algeria since 2018.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <!-- ======================= SCRIPT ======================= -->
+  <section class="sec" id="script">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="sc.k"><b>02</b> Language &amp; Script</span>
+        <h2 data-i18n="sc.h2">Tamazight — and a script that never died.</h2>
+        <p class="lead" data-i18n="sc.lead">Tifinagh is one of the oldest living scripts on Earth, descended from the Libyco-Berber inscriptions carved into North African stone more than two thousand years ago. In 2003, Morocco’s IRCAM institute standardised Neo-Tifinagh — and today it runs on road signs, schoolbooks and phones.</p>
+      </div>
+
+      <div class="script-grid">
+        <div class="prose reveal">
+          <div class="chips">
+            <span class="chip" data-i18n="sc.chip1">Official in Morocco · 2011</span>
+            <span class="chip" data-i18n="sc.chip2">Official in Algeria · 2016</span>
+            <span class="chip" data-i18n="sc.chip3">Neo-Tifinagh standard · 2003</span>
+          </div>
+          <p data-i18n="sc.p1">Central Atlas Tamazight, Tarifit, Tachelhit, Kabyle, Tamasheq, Siwi — Tamazight is less a single language than a family of sister voices spread across a continent, all sharing one alphabet’s soul.</p>
+          <p data-i18n="sc.p2">The letters below are the soul of it: <strong>ⵣ</strong> <em>yaz</em>, the zigzag of the free man, has become the emblem of the whole people.</p>
+        </div>
+
+        <div class="tool reveal tilt" data-d="1">
+          <div class="tool-head"><span class="tf tool-yaz">ⵣ</span><div><h3 data-i18n="tool.h3">Write your name in Tifinagh</h3><p data-i18n="tool.p">Latin → Neo-Tifinagh, letter by letter.</p></div></div>
+          <input id="tfInput" type="text" data-i18n-ph="tool.ph" placeholder="Try ‘Amazigh’ — or your own name…" autocomplete="off" spellcheck="false" aria-label="Text to convert to Tifinagh" data-i18n-aria="tool.aria">
+          <div class="tf-out tf" id="tfOut" aria-live="polite">ⴰⵎⴰⵣⵉⵖ</div>
+          <div class="tf-chips" id="tfChips"></div>
+          <button class="btn-copy" id="tfCopy" type="button" data-i18n="tool.copy">Copy glyphs</button>
+        </div>
+      </div>
+
+      <div class="alphabet reveal" id="alphabet" data-d="1"></div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <!-- ======================= TAMAZGHA ======================= -->
+  <section class="sec" id="tamazgha">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="tz.k"><b>03</b> Tamazgha</span>
+        <h2 data-i18n="tz.h2">From the Atlantic to the Nile.</h2>
+        <p class="lead" data-i18n="tz.lead">Tamazgha is not a state — it is a web of mountain, oasis and island homelands stretched across the whole of North Africa, plus a wide diaspora in Europe and the Americas.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card b1 has-img tilt reveal" style="--c:var(--blue)">
+          <div class="card-img" aria-hidden="true"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/28a48304ad1e.jpg" alt="Atlas mountains, Morocco" loading="lazy"></div>
+          <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20 L10 7 L14 13 L17 8 L21 20 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3 data-i18n="b1h">Morocco</h3>
+          <p data-i18n="b1p">The Rif, the Middle and High Atlas, the Souss — home to the largest Amazigh population on Earth, where Tamazight has been an official language since 2011.</p>
+          <div class="card-tags"><span>Rif</span><span>Atlas</span><span>Souss</span></div>
+        </article>
+        <article class="card b2 tilt reveal" data-d="1" style="--c:var(--green)">
+          <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h3 data-i18n="b2h">Algeria</h3>
+          <p data-i18n="b2p">Kabylia, the Aurès, the M’zab and the Tuareg Hoggar — home of the deepest Amazigh poetic tradition.</p>
+          <div class="card-tags"><span>Kabyle</span><span>Chaoui</span><span>Official since 2016</span></div>
+        </article>
+        <article class="card b3 has-img tilt reveal" data-d="2" style="--c:var(--yellow)">
+          <div class="card-img" aria-hidden="true"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/01f2561fdb4c.jpg" alt="Sahara caravan" loading="lazy"></div>
+          <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg></div>
+          <h3 data-i18n="b3h">Tuareg Sahel · Mali &amp; Niger</h3>
+          <p data-i18n="b3p">The Kel Tamasheq — the “blue people” of the indigo veils — keepers of the caravan roads and of Tifinagh itself.</p>
+          <div class="card-tags"><span>Hoggar</span><span>Tinariwen’s homeland</span></div>
+        </article>
+        <article class="card b4 tilt reveal" style="--c:var(--red)">
+          <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5 13.2 13.2 8.5 15.5l2.3-4.7z" fill="currentColor"/></svg></div>
+          <h3 data-i18n="b4h">Tunisia &amp; Libya</h3>
+          <p data-i18n="b4p">Matmata’s troglodyte villages, Djerba, the Nafusa mountains and the old port town of Zwara.</p>
+          <div class="card-tags"><span>Nafusa</span><span>Matmata</span></div>
+        </article>
+        <article class="card b5 tilt reveal" data-d="1" style="--c:var(--green)">
+          <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.3 6.3 0 0 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3 data-i18n="b5h">Siwa · Egypt</h3>
+          <p data-i18n="b5p">A distant island of Tamazight deep in the Western Desert, beside the ancient oracle of Amun.</p>
+          <div class="card-tags"><span>Siwi</span><span>Oasis</span></div>
+        </article>
+        <article class="card b6 has-img tilt reveal" data-d="2" style="--c:var(--blue)">
+          <div class="card-img" aria-hidden="true"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/913719963e95.jpg" alt="Canary islands coast" loading="lazy"></div>
+          <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 19h12M8 19l4-11 4 11M12 8V4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 data-i18n="b6h">Canary Islands · Spain</h3>
+          <p data-i18n="b6p">The Guanches — Amazigh seafarers of the Atlantic — left inscriptions and toponyms that survive to this day.</p>
+          <div class="card-tags"><span>Guanche heritage</span></div>
+        </article>
+        <article class="card b7 tilt reveal" data-d="3" style="--c:var(--yellow)">
+          <div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.6 2.3 3.9 5.1 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.1-3.9-8.5s1.3-6.2 3.9-8.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3 data-i18n="b7h">Mauritania &amp; the diaspora</h3>
+          <p data-i18n="b7p">Zenaga speech survives in the south, while millions of Imazighen now weave new lives in France, Spain, the Netherlands and beyond.</p>
+          <div class="card-tags"><span>Zenaga</span><span>Diaspora</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <!-- ======================= CULTURE ======================= -->
+  <section class="sec" id="culture">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="cu.k"><b>04</b> Culture</span>
+        <h2 data-i18n="cu.h2">Weaving, silver, rhythm and the shared bowl.</h2>
+        <p class="lead" data-i18n="cu.lead">Amazigh culture is a material language: geometric signs woven into wool, hammered into silver, danced into the ground — every pattern a sentence, every village its own dialect.</p>
+      </div>
+
+      <div class="culture-grid">
+        <article class="card c tilt reveal"><div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14h16a8 8 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 4v3M13 3v4M17 4v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3 data-i18n="c1h">Couscous</h3><p data-i18n="c1p">Steam-grained semolina crowned with vegetables — inscribed by UNESCO in 2020 as living heritage of Algeria, Mauritania, Morocco and Tunisia.</p><span class="tag" data-i18n="c1t">UNESCO 2020</span></article>
+        <article class="card c tilt reveal" data-d="1"><div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h1.5M7.5 8v8M12 5v14M16.5 8v8M20 12h-1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3 data-i18n="c2h">Ahidous &amp; Ahwash</h3><p data-i18n="c2p">Villages of the Atlas dance in tight rows — one line calls, one line answers, and the drums roll like mountain thunder.</p><span class="tag" data-i18n="c2t">Atlas</span></article>
+        <article class="card c tilt reveal" data-d="2"><div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l4 4.5L12 12 8 7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 12l4 4.5L12 21l-4-4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity=".5"/></svg></div><h3 data-i18n="c3h">Carpets &amp; kilims</h3><p data-i18n="c3p">Beni Ourain wool, Glaoui tapestry, Zemmour diamonds — every lozenge is a word in a woven language passed from mother to daughter.</p><span class="tag" data-i18n="c3t">Weaving</span></article>
+        <article class="card c tilt reveal"><div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 19 18H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="14" r="2" fill="currentColor"/></svg></div><h3 data-i18n="c4h">Silver &amp; fibulae</h3><p data-i18n="c4p">Engraved triangular fibulae pin the cloak at the shoulder; coral, amber and the khamsa keep watch over the wearer.</p><span class="tag" data-i18n="c4t">Jewelry</span></article>
+        <article class="card c tilt reveal" data-d="1"><div class="card-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V7l10-2v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="16" r="2" fill="currentColor"/></svg></div><h3 data-i18n="c5h">Tuareg blues</h3><p data-i18n="c5p">Desert guitar carried from the camps to the world — Tinariwen took the sound to a Grammy for <em>Tassili</em> in 2012.</p><span class="tag" data-i18n="c5t">Music</span></article>
+        <article class="card c tilt reveal" data-d="2"><div class="card-ic tf" aria-hidden="true">ⵣ</div><h3 data-i18n="c6h">Signs &amp; tattoos</h3><p data-i18n="c6p">ⵣ — the yaz — stands for the free man; lozenges, palms and zigzags guard doors, faces and looms across Tamazgha.</p><span class="tag" data-i18n="c6t">Symbols</span></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <!-- ======================= YENNAYER ======================= -->
+  <section class="sec" id="yennayer">
+    <div class="wrap yn-wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker" data-i18n="yn.k"><b>05</b> Yennayer</span>
+        <div class="yn-glyph tf reveal" data-d="1">ⵢⴻⵏⵏⴰⵢⴻⵔ</div>
+        <h2 class="reveal" data-d="2" data-i18n="yn.h2">Year <span class="yn-year" id="yr">2977</span> is coming.</h2>
+        <p class="lead reveal" data-d="3" data-i18n="yn.lead">Amazigh New Year falls on 12–14 January across Tamazgha. The count begins in 950 BC, when Sheshonq I — an Amazigh chief — took the throne of Egypt. Families gather around couscous with seven vegetables, dried figs and raisins; some food is deliberately left for the morrow, so that abundance carries into the new year. In Algeria it has been a national holiday since 2018 — in Morocco since 2024.</p>
+      </div>
+
+      <div class="countdown reveal" data-d="4" id="countdown" aria-label="Countdown to the next Yennayer">
+        <div class="cd-box"><b id="cd-d">–</b><span data-i18n="cd.d">days</span></div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-box"><b id="cd-h">–</b><span data-i18n="cd.h">hours</span></div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-box"><b id="cd-m">–</b><span data-i18n="cd.m">minutes</span></div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-box"><b id="cd-s">–</b><span data-i18n="cd.s">seconds</span></div>
+      </div>
+      <p class="yn-date reveal" data-d="5" data-i18n="yn.next">Next Yennayer — <strong id="ynDate">14 January 2027</strong> · <span class="tf">ⴰⵙⴻⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ</span> <em>(asaggas amazigh — happy Amazigh year)</em></p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <!-- ======================= GREATS ======================= -->
+  <section class="sec" id="greats">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="gr.k"><b>06</b> Greats</span>
+        <h2 data-i18n="gr.h2">Kings, queens, poets — and a No.&nbsp;10.</h2>
+        <p class="lead" data-i18n="gr.lead">Nine names from ten millennia, from the cavalry plains of Numidia to the campfires of the Sahara and the pitches of world football.</p>
+      </div>
+    </div>
+    <div class="wrap rail-wrap">
+      <div class="rail reveal" id="rail">
+        <article class="g-card"><span class="g-idx tf">01</span><h3>Masinissa</h3><span class="g-era" data-i18n="e1">c. 238–148 BC</span><p data-i18n="g1p">Cavalry king who built Numidia and rode with Rome at Zama.</p></article>
+        <article class="g-card"><span class="g-idx tf">02</span><h3>Tin Hinan</h3><span class="g-era" data-i18n="e2">4th c. AD</span><p data-i18n="g2p">Mother of the Tuareg — her tomb still crowns the Hoggar.</p></article>
+        <article class="g-card"><span class="g-idx tf">03</span><h3>Dihya · the Kahina</h3><span class="g-era" data-i18n="e3">d. c. 703</span><p data-i18n="g3p">Queen of the Aurès who defied an empire — and became a legend.</p></article>
+        <article class="g-card"><span class="g-idx tf">04</span><h3>Juba II</h3><span class="g-era" data-i18n="e4">c. 50 BC – AD 23</span><p data-i18n="g4p">Scholar-king of Mauretania, cartographer of the Atlantic.</p></article>
+        <article class="g-card"><span class="g-idx tf">05</span><h3>Augustine of Hippo</h3><span class="g-era" data-i18n="e5">354–430</span><p data-i18n="g5p">Son of Thagaste, doctor of the Church, son of Numidia.</p></article>
+        <article class="g-card"><span class="g-idx tf">06</span><h3>Yusuf ibn Tashfin</h3><span class="g-era" data-i18n="e6">d. 1106</span><p data-i18n="g6p">Almoravid founder of Marrakesh; ruled from the Senegal to the Ebro.</p></article>
+        <article class="g-card"><span class="g-idx tf">07</span><h3>Idir</h3><span class="g-era" data-i18n="e7">1949–2020</span><p data-i18n="g7p">Voice of Kabylia — “A Vava Inouva” carried Tamazight onto the world stage.</p></article>
+        <article class="g-card"><span class="g-idx tf">08</span><h3>Tinariwen</h3><span class="g-era" data-i18n="e8">since 1979</span><p data-i18n="g8p">Grammy-winning desert blues born in Tuareg camps.</p></article>
+        <article class="g-card"><span class="g-idx tf">09</span><h3>Zinedine Zidane</h3><span class="g-era" data-i18n="e9">b. 1972</span><p data-i18n="g9p">The maestro of La Castellane, raised in a Kabyle family.</p></article>
+      </div>
+      <p class="rail-hint" aria-hidden="true" data-i18n="rail.hint">scroll sideways →</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <div class="flag reveal" role="img" data-i18n-aria="ft.flag" aria-label="Amazigh flag: blue, green and yellow bands with a red yaz symbol">
+      <i class="fb-blue"></i><i class="fb-green"></i><i class="fb-yellow"></i>
+      <span class="flag-yaz tf">ⵣ</span>
+    </div>
+    <p class="foot-quote" data-i18n="ft.quote">“Amazigh — <em>a free and noble human being</em>.”</p>
+    <p class="foot-sub" data-i18n="ft.sub">Amazigh · Imazighen · Tamazight · Tamazgha — four words, one story ten millennia long.</p>
+    <p class="foot-cred">ⵣ <span class="tf">ⵉⵎⴰⵣⵉⵖⴻⵏ</span> · <span data-i18n="ft.cred">an ode in a single page of HTML · figures are public estimates and vary by source</span> · <a href="#top" data-i18n="ft.top">back to top</a></p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   IMAZIGHEN — interactions
+   ============================================================ */
+(() => {
+  const $  = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = matchMedia('(pointer: fine)').matches;
+
+  /* ---------- scroll progress + smart nav ---------- */
+  const progress = $('#progress');
+  const nav = $('#nav');
+  let lastY = 0;
+  const onScroll = () => {
+    const y = scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    if (y > lastY + 8 && y > 520) nav.classList.add('hide');
+    else if (y < lastY - 8) nav.classList.remove('hide');
+    lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- animated counters ---------- */
+  const cio = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      cio.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, t0 = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - t0) / 1500);
+        const v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v.toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }, { threshold: 0.5 });
+  $$('[data-count]').forEach(el => cio.observe(el));
+
+  /* ---------- hero marquee ---------- */
+  const words = ['IMAZIGHEN','TAMAZIGHT','TIFINAGH','YENNAYER','TIN HINAN','ATLAS','SAHARA','AURES','KABYLIA','SOUSS','HOGGAR','SIWA'];
+  const half = words.map(w => `<span><i class="tf">ⵣ</i>${w}</span>`).join('');
+  $('#marqueeTrack').innerHTML = half + half;
+
+  /* ---------- Tifinagh alphabet grid ---------- */
+  const alpha = [
+    ['ⴰ','a','ya'],['ⴱ','b','yab'],['ⵛ','č','yach'],['ⴷ','d','yad'],['ⴻ','e','ye'],
+    ['ⴼ','f','yaf'],['ⴳ','g','yag'],['ⵀ','h','yah'],['ⵉ','i','yi'],['ⵊ','j','yaj'],
+    ['ⴽ','k','yak'],['ⵍ','l','yal'],['ⵎ','m','yam'],['ⵏ','n','yan'],['ⵄ','ʿ','yaʿ'],
+    ['ⵇ','q','yaq'],['ⵔ','r','yar'],['ⵙ','s','yas'],['ⵜ','t','yat'],['ⵓ','u','yu'],
+    ['ⵡ','w','yaw'],['ⵅ','kh','yakh'],['ⵢ','y','ya'],['ⵣ','z','yaz'],['ⵖ','gh','yagh']
+  ];
+  $('#alphabet').innerHTML = alpha.map(([g, l, n]) =>
+    `<div class="tile"><span class="g tf">${g}</span><span class="lat">${l}</span><span class="nm">${n}</span></div>`
+  ).join('');
+
+  /* ---------- Latin → Tifinagh transliterator ---------- */
+  const map2 = { gh:'ⵖ', kh:'ⵅ', ch:'ⵛ', sh:'ⵛ', ou:'ⵓ' };
+  const map1 = { a:'ⴰ', b:'ⴱ', c:'ⵛ', d:'ⴷ', e:'ⴻ', f:'ⴼ', g:'ⴳ', h:'ⵀ', i:'ⵉ', j:'ⵊ',
+                 k:'ⴽ', l:'ⵍ', m:'ⵎ', n:'ⵏ', o:'ⵄ', p:'ⵒ', q:'ⵇ', r:'ⵔ', s:'ⵙ', t:'ⵜ',
+                 u:'ⵓ', v:'ⵖ', w:'ⵡ', x:'ⵅ', y:'ⵢ', z:'ⵣ' };
+  const input = $('#tfInput'), out = $('#tfOut'), chips = $('#tfChips'), copy = $('#tfCopy');
+  let CUR = null; /* active language pack — set by apply() below */
+
+  const convert = s => {
+    s = s.toLowerCase();
+    const res = [], pairs = [];
+    let i = 0;
+    while (i < s.length) {
+      const two = s.slice(i, i + 2), one = s[i];
+      if (map2[two]) { res.push(map2[two]); pairs.push([two, map2[two]]); i += 2; continue; }
+      if (one === ' ') { res.push(' '); pairs.push([' ', '·']); i++; continue; }
+      if (map1[one]) { res.push(map1[one]); pairs.push([one, map1[one]]); i++; continue; }
+      if (/[0-9]/.test(one)) { res.push(one); pairs.push([one, one]); i++; continue; }
+      i++; // skip anything else
+    }
+    return { text: res.join(''), pairs };
+  };
+
+  const render = () => {
+    const { text, pairs } = convert(input.value.trim());
+    out.textContent = text || 'ⵣ';
+    const sp = (CUR && CUR['tool.space']) || 'space';
+    chips.innerHTML = pairs.slice(0, 48).map(([l, g]) =>
+      `<span><span class="g tf">${g}</span><span class="l">${l === ' ' ? sp : l}</span></span>`
+    ).join('');
+  };
+  input.addEventListener('input', render);
+
+  copy.addEventListener('click', () => {
+    navigator.clipboard?.writeText(out.textContent).then(() => {
+      copy.textContent = (CUR && CUR['tool.copied']) || 'Copied — tanmirt !'; copy.classList.add('ok');
+      setTimeout(() => { copy.textContent = (CUR && CUR['tool.copy']) || 'Copy glyphs'; copy.classList.remove('ok'); }, 1700);
+    }).catch(() => {});
+  });
+  render();
+
+  /* ---------- CTA focuses the tool ---------- */
+  $('#ctaScript').addEventListener('click', () => {
+    setTimeout(() => input.focus({ preventScroll: true }), 850);
+  });
+
+  /* ---------- Yennayer countdown (12–14 January; countdown to Jan 14) ---------- */
+  const target = (() => {
+    const now = new Date();
+    let t = new Date(now.getFullYear(), 0, 14);
+    if (t <= now) t = new Date(now.getFullYear() + 1, 0, 14);
+    return t;
+  })();
+  $('#ynDate').textContent = target.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('#yr').textContent = target.getFullYear() + 950;
+
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const diff = Math.max(0, target - new Date());
+    $('#cd-d').textContent = Math.floor(diff / 864e5);
+    $('#cd-h').textContent = pad(Math.floor(diff / 36e5) % 24);
+    $('#cd-m').textContent = pad(Math.floor(diff / 6e4) % 60);
+    $('#cd-s').textContent = pad(Math.floor(diff / 1e3) % 60);
+  };
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- floating glyph particles (hero canvas) ---------- */
+  const cv = $('#glyphs');
+  if (cv && !RM) {
+    const ctx = cv.getContext('2d');
+    const glyphs = ['ⵣ','ⵜ','ⵎ','ⵉ','ⵖ','ⴻ','ⵏ','ⴰ','ⵙ','ⴷ'];
+    const colors = ['90,162,255', '69,214,160', '255,201,77', '255,107,94'];
+    let W = 0, H = 0, parts = [], raf = null;
+
+    const resize = () => {
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(44, Math.round((W * H) / 30000));
+      parts = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        s: 16 + Math.random() * 74,
+        vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .25,
+        a: .04 + Math.random() * .08, tw: .5 + Math.random() * 1.5,
+        rot: (Math.random() - .5) * .6, vr: (Math.random() - .5) * .0022,
+        g: glyphs[Math.random() * glyphs.length | 0],
+        c: colors[Math.random() * colors.length | 0]
+      }));
+    };
+    resize();
+    addEventListener('resize', resize);
+
+    const loop = t => {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        if (p.x < -60) p.x = W + 60; if (p.x > W + 60) p.x = -60;
+        if (p.y < -60) p.y = H + 60; if (p.y > H + 60) p.y = -60;
+        const a = Math.max(.02, p.a + Math.sin(t / 1400 * p.tw) * .02);
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.font = `${p.s}px "Noto Sans Tifinagh", sans-serif`;
+        ctx.fillStyle = `rgba(${p.c},${a.toFixed(3)})`;
+        ctx.textAlign = 'center';
+        ctx.fillText(p.g, 0, 0);
+        ctx.restore();
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+      else if (!raf) raf = requestAnimationFrame(loop);
+    });
+  }
+
+  /* ---------- cursor spotlight ---------- */
+  const spot = $('#spotlight');
+  if (FINE && !RM) {
+    let tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty;
+    addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    const follow = () => {
+      cx += (tx - cx) * .09; cy += (ty - cy) * .09;
+      spot.style.transform = `translate3d(${cx - spot.offsetWidth / 2}px, ${cy - spot.offsetHeight / 2}px, 0)`;
+      requestAnimationFrame(follow);
+    };
+    requestAnimationFrame(follow);
+  } else {
+    spot.style.display = 'none';
+  }
+
+  /* ---------- subtle 3D tilt on cards ---------- */
+  if (FINE && !RM) {
+    $$('.tilt').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        if (!el.classList.contains('in')) return;
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - .5;
+        const py = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = `perspective(950px) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 4).toFixed(2)}deg)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  /* ============================================================
+     i18n — six voices of Tamazgha
+     ============================================================ */
+  const LANGS = {
+    en:  { name: 'English',        short: 'EN', dir: 'ltr', html: 'en',  loc: 'en-GB' },
+    tmz: { name: 'ⵜⴰⵎⴰⵣⵉⵖⵜ',       short: 'ⵣ',  dir: 'ltr', html: 'zgh', loc: 'en-GB' },
+    fr:  { name: 'Français',       short: 'FR', dir: 'ltr', html: 'fr',  loc: 'fr-FR' },
+    ar:  { name: 'العربية',        short: 'AR', dir: 'rtl', html: 'ar',  loc: 'ar'    },
+    es:  { name: 'Español',        short: 'ES', dir: 'ltr', html: 'es',  loc: 'es-ES' },
+    tr:  { name: 'Türkçe',         short: 'TR', dir: 'ltr', html: 'tr',  loc: 'tr-TR' }
+  };
+
+  const DICT = {
+  /* ==================== ENGLISH ==================== */
+  en: {
+    __title: `Imazighen ⵣ — The Free People of North Africa`,
+    'nav.origins': `Origins`, 'nav.script': `Script`, 'nav.tamazgha': `Tamazgha`, 'nav.culture': `Culture`, 'nav.yennayer': `Yennayer`, 'nav.greats': `Greats`, 'nav.cta': `Write in Tifinagh`,
+    'hero.h1': `The <em>free</em> people of North Africa`,
+    'hero.sub': `Imazighen — the indigenous nations of North Africa. Their tongue is <strong>Tamazight</strong>, their script <strong>Tifinagh</strong>, their homeland <strong>Tamazgha</strong>: from the Atlantic to the oasis of Siwa, from the High Atlas to the deep Sahara. <em>Amazigh</em> means “a free and noble human being”.`,
+    'hero.cta1': `Begin the journey ↓`, 'hero.cta2': `&nbsp;Write your name in Tifinagh`,
+    'stat1': `years of Amazigh presence in North Africa`,
+    'stat2': `Tamazight speakers — estimates run from 25M to 40M`,
+    'stat3': `years of the Tifinagh script, carved in stone`,
+    'stat4': `countries &amp; islands across Tamazgha`,
+    'or.k': `<b>01</b> Origins`,
+    'or.h2': `Older than every empire that crossed the sand.`,
+    'or.lead': `Phoenicians, Romans, Vandals, Byzantines, Arabs, French — the sea-lanes and caravan roads of North Africa brought wave after wave of empire to Amazigh shores. The Imazighen remained.`,
+    'or.p1': `<strong>Amazigh</strong> (plural <strong>Imazighen</strong>) translates as “free and noble people” — a name carried long before the outside world knew them as “Berbers”, a label borrowed through Greek and Latin <em>barbaros</em>. They call their vast homeland <strong>Tamazgha</strong>: the oases of the Nile’s edge, the Atlas ranges, the Saharan plains, and the Atlantic islands where the Guanches once lived.`,
+    'or.p2': `In antiquity their kings built Numidia and Mauretania; queens like Dihya held the Aurès mountains against armies from Damascus; scholars born in Amazigh towns wrote some of the earliest pages of Christian and Islamic philosophy. And much of what the world calls “Moorish” — from Marrakesh to the artisans of the Alhambra — was carried on Amazigh shoulders.`,
+    'or.note': `<span class="tf">ⵣ</span> The yaz on the Amazigh flag stands for the free man. Blue for the sea, green for the mountains, yellow for the desert — and red for the free people at the heart of them all.`,
+    'tl1t': `A pharaoh of Amazigh blood`, 'tl1p': `Sheshonq I, a chief of the Mashwesh, takes the throne of Egypt and founds the 22nd Dynasty — the traditional epoch of the Amazigh calendar.`,
+    'tl2t': `Masinissa unites Numidia`, 'tl2p': `After Zama, the cavalry king of the Massylii forges the first great Amazigh kingdom, in what is now eastern Algeria.`,
+    'tl3t': `Juba II, the scholar-king`, 'tl3p': `Rome crowns him king of Mauretania; he answers with libraries, geography and voyages to the Canaries.`,
+    'tl4t': `Tin Hinan crosses the desert`, 'tl4p': `The legendary matriarch of the Tuareg reaches the Hoggar mountains. Her monumental tomb at Abalessa still stands.`,
+    'tl5t': `Dihya, queen of the Aurès`, 'tl5p': `The Kahina — “the seer” — commands the resistance against the Umayyad conquest from her fastness in eastern Algeria.`,
+    'tl6t': `Marrakesh is founded`, 'tl6p': `Yusuf ibn Tashfin of the Almoravids builds the capital that will rule from the Senegal river to the Ebro.`,
+    'tl7t': `Tamazight becomes official`, 'tl7p': `Morocco’s constitution names Tamazight an official language of the state; Algeria follows in 2016.`,
+    'tl8t': `Yennayer, a national holiday`, 'tl8p': `The Amazigh New Year becomes an official holiday in Morocco, as it has been in Algeria since 2018.`,
+    'sc.k': `<b>02</b> Language &amp; Script`,
+    'sc.h2': `Tamazight — and a script that never died.`,
+    'sc.lead': `Tifinagh is one of the oldest living scripts on Earth, descended from the Libyco-Berber inscriptions carved into North African stone more than two thousand years ago. In 2003, Morocco’s IRCAM institute standardised Neo-Tifinagh — and today it runs on road signs, schoolbooks and phones.`,
+    'sc.chip1': `Official in Morocco · 2011`, 'sc.chip2': `Official in Algeria · 2016`, 'sc.chip3': `Neo-Tifinagh standard · 2003`,
+    'sc.p1': `Central Atlas Tamazight, Tarifit, Tachelhit, Kabyle, Tamasheq, Siwi — Tamazight is less a single language than a family of sister voices spread across a continent, all sharing one alphabet’s soul.`,
+    'sc.p2': `The letters below are the soul of it: <strong>ⵣ</strong> <em>yaz</em>, the zigzag of the free man, has become the emblem of the whole people.`,
+    'tool.h3': `Write your name in Tifinagh`, 'tool.p': `Latin → Neo-Tifinagh, letter by letter.`,
+    'tool.ph': `Try ‘Amazigh’ — or your own name…`, 'tool.copy': `Copy glyphs`,
+    'tz.k': `<b>03</b> Tamazgha`,
+    'tz.h2': `From the Atlantic to the Nile.`,
+    'tz.lead': `Tamazgha is not a state — it is a web of mountain, oasis and island homelands stretched across the whole of North Africa, plus a wide diaspora in Europe and the Americas.`,
+    'b1h': `Morocco`, 'b1p': `The Rif, the Middle and High Atlas, the Souss — home to the largest Amazigh population on Earth, where Tamazight has been an official language since 2011.`,
+    'b2h': `Algeria`, 'b2p': `Kabylia, the Aurès, the M’zab and the Tuareg Hoggar — home of the deepest Amazigh poetic tradition.`,
+    'b3h': `Tuareg Sahel · Mali &amp; Niger`, 'b3p': `The Kel Tamasheq — the “blue people” of the indigo veils — keepers of the caravan roads and of Tifinagh itself.`,
+    'b4h': `Tunisia &amp; Libya`, 'b4p': `Matmata’s troglodyte villages, Djerba, the Nafusa mountains and the old port town of Zwara.`,
+    'b5h': `Siwa · Egypt`, 'b5p': `A distant island of Tamazight deep in the Western Desert, beside the ancient oracle of Amun.`,
+    'b6h': `Canary Islands · Spain`, 'b6p': `The Guanches — Amazigh seafarers of the Atlantic — left inscriptions and toponyms that survive to this day.`,
+    'b7h': `Mauritania &amp; the diaspora`, 'b7p': `Zenaga speech survives in the south, while millions of Imazighen now weave new lives in France, Spain, the Netherlands and beyond.`,
+    'cu.k': `<b>04</b> Culture`,
+    'cu.h2': `Weaving, silver, rhythm and the shared bowl.`,
+    'cu.lead': `Amazigh culture is a material language: geometric signs woven into wool, hammered into silver, danced into the ground — every pattern a sentence, every village its own dialect.`,
+    'c1h': `Couscous`, 'c1p': `Steam-grained semolina crowned with vegetables — inscribed by UNESCO in 2020 as living heritage of Algeria, Mauritania, Morocco and Tunisia.`, 'c1t': `UNESCO 2020`,
+    'c2h': `Ahidous &amp; Ahwash`, 'c2p': `Villages of the Atlas dance in tight rows — one line calls, one line answers, and the drums roll like mountain thunder.`, 'c2t': `Atlas`,
+    'c3h': `Carpets &amp; kilims`, 'c3p': `Beni Ourain wool, Glaoui tapestry, Zemmour diamonds — every lozenge is a word in a woven language passed from mother to daughter.`, 'c3t': `Weaving`,
+    'c4h': `Silver &amp; fibulae`, 'c4p': `Engraved triangular fibulae pin the cloak at the shoulder; coral, amber and the khamsa keep watch over the wearer.`, 'c4t': `Jewelry`,
+    'c5h': `Tuareg blues`, 'c5p': `Desert guitar carried from the camps to the world — Tinariwen took the sound to a Grammy for <em>Tassili</em> in 2012.`, 'c5t': `Music`,
+    'c6h': `Signs &amp; tattoos`, 'c6p': `ⵣ — the yaz — stands for the free man; lozenges, palms and zigzags guard doors, faces and looms across Tamazgha.`, 'c6t': `Symbols`,
+    'yn.k': `<b>05</b> Yennayer`,
+    'yn.h2': `Year <span class="yn-year" id="yr">{y}</span> is coming.`,
+    'yn.lead': `Amazigh New Year falls on 12–14 January across Tamazgha. The count begins in 950 BC, when Sheshonq I — an Amazigh chief — took the throne of Egypt. Families gather around couscous with seven vegetables, dried figs and raisins; some food is deliberately left for the morrow, so that abundance carries into the new year. In Algeria it has been a national holiday since 2018 — in Morocco since 2024.`,
+    'cd.d': `days`, 'cd.h': `hours`, 'cd.m': `minutes`, 'cd.s': `seconds`,
+    'yn.next': `Next Yennayer — <strong id="ynDate">{d}</strong> · <span class="tf">ⴰⵙⴻⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ</span> <em>(asaggas amazigh — happy Amazigh year)</em>`,
+    'gr.k': `<b>06</b> Greats`,
+    'gr.h2': `Kings, queens, poets — and a No.&nbsp;10.`,
+    'gr.lead': `Nine names from ten millennia, from the cavalry plains of Numidia to the campfires of the Sahara and the pitches of world football.`,
+    'e1': `c. 238–148 BC`, 'g1p': `Cavalry king who built Numidia and rode with Rome at Zama.`,
+    'e2': `4th c. AD`, 'g2p': `Mother of the Tuareg — her tomb still crowns the Hoggar.`,
+    'e3': `d. c. 703`, 'g3p': `Queen of the Aurès who defied an empire — and became a legend.`,
+    'e4': `c. 50 BC – AD 23`, 'g4p': `Scholar-king of Mauretania, cartographer of the Atlantic.`,
+    'e5': `354–430`, 'g5p': `Son of Thagaste, doctor of the Church, son of Numidia.`,
+    'e6': `d. 1106`, 'g6p': `Almoravid founder of Marrakesh; ruled from the Senegal to the Ebro.`,
+    'e7': `1949–2020`, 'g7p': `Voice of Kabylia — “A Vava Inouva” carried Tamazight onto the world stage.`,
+    'e8': `since 1979`, 'g8p': `Grammy-winning desert blues born in Tuareg camps.`,
+    'e9': `b. 1972`, 'g9p': `The maestro of La Castellane, raised in a Kabyle family.`,
+    'ft.quote': `“Amazigh — <em>a free and noble human being</em>.”`,
+    'ft.sub': `Amazigh · Imazighen · Tamazight · Tamazgha — four words, one story ten millennia long.`,
+    'ft.cred': `an ode in a single page of HTML · figures are public estimates and vary by source`, 'ft.top': `back to top`,
+    'rail.hint': `scroll sideways →`, 'tool.space': `space`, 'tool.copied': `Copied — tanmirt !`,
+    'ft.flag': `Amazigh flag: blue, green and yellow bands with a red yaz symbol`, 'tool.aria': `Text to convert to Tifinagh`,
+    __desc: `Imazighen — the indigenous nations of North Africa. Tamazight, Tifinagh, Tamazgha: history, script, culture and Yennayer, the Amazigh New Year.`
+  },
+
+  /* ==================== TAMAZIGHT · ⵜⴰⵎⴰⵣⵉⵖⵜ ==================== */
+  tmz: {
+    __title: `ⵉⵎⴰⵣⵉⵖⴻⵏ ⵣ — ⴰⴳⴷⵓⴷ ⵉⵍⴻⵍⵍⵉ ⵏ ⵓⴳⴰⴼⴰ ⵏ ⵜⴰⴼⵔⵉⴽⵜ`,
+    'nav.origins': `ⵜⴰⵥⵓⵕⵉ`, 'nav.script': `ⵜⵉⴼⵉⵏⴰⵖ`, 'nav.tamazgha': `ⵜⴰⵎⴰⵣⵖⴰ`, 'nav.culture': `ⵜⴰⴷⵍⵙⴰ`, 'nav.yennayer': `ⵢⴻⵏⵏⴰⵢⴻⵔ`, 'nav.greats': `ⵉⵎⵇⵇⵓⵔⴰ`, 'nav.cta': `ⴰⵔⴰ ⵙ ⵜⵉⴼⵉⵏⴰⵖ`,
+    'hero.h1': `ⴰⴳⴷⵓⴷ <em>ⵉⵍⴻⵍⵍⵉ</em> ⵏ ⵜⴰⵎⴰⵣⵖⴰ`,
+    'hero.sub': `ⵉⵎⴰⵣⵉⵖⴻⵏ — ⴰⴳⴷⵓⴷ ⵢⴻⵍⵍⴰⵏ ⴷⴻⴳ ⵓⴳⴰⴼⴰ ⵏ ⵜⴰⴼⵔⵉⴽⵜ. ⵜⵓⵜⵍⴰⵢⵜ ⵏⵏⵙⴻⵏ: <strong>ⵜⴰⵎⴰⵣⵉⵖⵜ</strong>. ⵜⵉⵔⵔⴰ ⵏⵏⵙⴻⵏ: <strong>ⵜⵉⴼⵉⵏⴰⵖ</strong>. ⴰⴽⴰⵍ ⵏⵏⵙⴻⵏ: <strong>ⵜⴰⵎⴰⵣⵖⴰ</strong> — ⵙⴳ ⵢⵉⵍ ⴰⵔ ⵙⵉⵡⴰ, ⵙⴳ ⵡⴰⵟⵍⴰⵙ ⴰⵔ ⵜⵉⵏⵉⵔⵉ. ⴰⵎⴰⵣⵉⵖ: <em>ⴰⴼⴳⴰⵏ ⵉⵍⴻⵍⵍⵉ</em>.`,
+    'hero.cta1': `ⴽⵛⵎ ⴰⵔ ⵡⴰⵎⵣⵔⵓⵢ ↓`, 'hero.cta2': `&nbsp;ⴰⵔⴰ ⵢⵉⵙⵎ ⵏⵏⴽ ⵙ ⵜⵉⴼⵉⵏⴰⵖ`,
+    'stat1': `ⵉⵙⴳⴳⵯⴰⵙⴻⵏ ⵏ ⵉⵎⴰⵣⵉⵖⴻⵏ ⴳ ⵓⴳⴰⴼⴰ ⵏ ⵜⴰⴼⵔⵉⴽⵜ`,
+    'stat2': `ⵉⵎⵙⴰⵡⴰⵍⴻⵏ ⵏ ⵜⵎⴰⵣⵉⵖⵜ — 25 ⴰⵔ 40 ⵏ ⵓⵎⵍⵢⵓⵏ`,
+    'stat3': `ⵉⵙⴳⴳⵯⴰⵙⴻⵏ ⵏ ⵜⵉⴼⵉⵏⴰⵖ ⵖⴻⴼ ⵡⴰⵥⵕⵓ`,
+    'stat4': `ⵜⵉⵎⵓⵔⴰ ⴷ ⵜⵉⴳⵯⵣⵉⵔⵉⵏ ⵏ ⵜⴰⵎⴰⵣⵖⴰ`,
+    'or.k': `<b>01</b> ⵜⴰⵥⵓⵕⵉ`,
+    'or.h2': `ⴰⵎⵣⵔⵓⵢ ⵏⵏⵙⴻⵏ ⵓⴳⴳⴰⵔ ⵏ ⵉⴳⴻⵍⵍⵉⴷⴻⵏ ⵎⴻⵔⵔⴰ.`,
+    'or.lead': `ⵜⴳⴻⵍⴷⵉⵡⵉⵏ ⵢⵓⵣⵣⵏ ⵙ ⵜⵎⴰⵣⵖⴰ ⵙⴳ ⵣⵉⴽⴽ — ⴰⵎⴰⵏ, ⵉⴷⵓⵔⴰⵔ, ⵜⵉⵏⵉⵔⵉ ⵇⵇⵉⵎⴻⵏ ⵏⵏⵙⴻⵏ. ⵉⵎⴰⵣⵉⵖⴻⵏ ⵇⵇⵉⵎⴻⵏ ⴳ ⵡⴰⴽⴰⵍ ⵏⵏⵙⴻⵏ.`,
+    'or.p1': `<strong>ⴰⵎⴰⵣⵉⵖ</strong> (<strong>ⵉⵎⴰⵣⵉⵖⴻⵏ</strong>): ⴰⴼⴳⴰⵏ ⵉⵍⴻⵍⵍⵉ. ⴰⴽⴰⵍ ⵏⵏⵙⴻⵏ: <strong>ⵜⴰⵎⴰⵣⵖⴰ</strong> — ⵙⴳ ⵓⵏⵣⵉⵍ ⴰⵔ ⵡⴰⵟⵍⴰⵙ, ⵙⴳ ⵜⵉⵏⵉⵔⵉ ⴰⵔ ⵜⵉⴳⵯⵣⵉⵔⵉⵏ ⵏ ⵢⵉⵍ ⵏ ⵓⵜⵔⴰⵎ.`,
+    'or.p2': `ⵉⴳⴻⵍⵍⵉⴷⴻⵏ ⵏⵏⵙⴻⵏ: ⵎⴰⵙⵉⵏⵉⵙⴰ ⵏ ⵏⵓⵎⵉⴷⵢⴰ, ⵢⵓⴱⴰ ⵡⵉⵙⵙ ⵙⵉⵏ ⵏ ⵎⴰⵡⵔⵉⵜⴰⵏⵢⴰ. ⵜⴰⵎⵖⴰⵔⵜ: ⴷⵉⵀⵢⴰ ⵏ ⵡⴰⵡⵔⴰⵙ. ⵙⵙⵏⴻⵏ ⵜⵉⵔⵔⴰ, ⵜⵓⵜⵍⴰⵢⵜ ⴷ ⵜⴰⴷⵍⵙⴰ — ⵙ ⵓⵎⵣⵔⵓⵢ ⵏ 10.000 ⵏ ⵉⵙⴳⴳⵯⴰⵙⴻⵏ.`,
+    'or.note': `<span class="tf">ⵣ</span> ⵢⴰⵣ ⵖⴻⴼ ⵓⵏⴰⵢ ⴰⵎⴰⵣⵉⵖ: ⵉⵍ ⴷ ⵉⴷⵓⵔⴰⵔ ⴷ ⵜⵉⵏⵉⵔⵉ — ⴷ ⵉⵎⴰⵣⵉⵖⴻⵏ ⵉⵍⴻⵍⵍⵉⵏ ⴳ ⵡⴰⵎⵎⴰⵙ.`,
+    'tl1t': `ⴰⴳⴻⵍⵍⵉⴷ ⴰⵎⴰⵣⵉⵖ ⵏ ⵎⵉⵚⵔ`, 'tl1p': `ⵙⴻⵛⵛⴻⵏⵇ ⵉ ⵢⴻⵍⴽⵎ ⵜⴰⴳⴻⵍⴷⵉⵜ ⵏ ⵎⵉⵚⵔ — ⵜⵉⵣⵡⵉⵔⵉ ⵏ ⵓⵙⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ.`,
+    'tl2t': `ⵎⴰⵙⵉⵏⵉⵙⴰ ⵉⵙⵎⵓⵏ ⵏⵓⵎⵉⴷⵢⴰ`, 'tl2p': `ⵎⴰⵙⵉⵏⵉⵙⴰ ⵉⵙⵎⵓⵏ ⵜⴰⴳⴻⵍⴷⵉⵜ ⵜⴰⵎⵣⵡⴰⵔⵓⵜ ⵜⴰⵎⴰⵣⵉⵖⵜ ⴳ ⵓⴳⵎⵓⴹ ⵏ ⴷⵣⴰⵢⵔ.`,
+    'tl3t': `ⵢⵓⴱⴰ ⵡⵉⵙⵙ ⵙⵉⵏ — ⴰⴳⴻⵍⵍⵉⴷ ⵏ ⵜⵓⵙⵙⵏⴰ`, 'tl3p': `ⵔⵓⵎⴰ ⵜⵙⵙⵏⵜⴰⵢ ⵜ ⴰⴳⴻⵍⵍⵉⴷ ⵏ ⵎⴰⵡⵔⵉⵜⴰⵏⵢⴰ — ⵉⵍⵎⴷ ⵜⵉⵔⵔⴰ ⴷ ⵜⵓⵙⵙⵏⴰ.`,
+    'tl4t': `ⵜⵉⵏ ⵀⵉⵏⴰⵏ ⵜⵄⴷⴷⴰ ⵜⵉⵏⵉⵔⵉ`, 'tl4p': `ⵜⵉⵏ ⵀⵉⵏⴰⵏ — ⵢⵉⵎⵎⴰ ⵏ ⵉⵎⵓⵀⴰⵖ — ⵜⵄⴷⴷⴰ ⴰⵔ ⵉⴷⵓⵔⴰⵔ ⵏ ⵀⵓⴳⴳⴰⵔ.`,
+    'tl5t': `ⴷⵉⵀⵢⴰ ⵜⴰⵎⵖⴰⵔⵜ ⵏ ⵡⴰⵡⵔⴰⵙ`, 'tl5p': `ⴷⵉⵀⵢⴰ ⵜⴰⵎⵖⴰⵔⵜ ⵏ ⵡⴰⵡⵔⴰⵙ: ⵢⴰⵜ ⵏ ⵜⵎⵖⴰⵔⵜ ⵏ ⵓⵎⴻⵏⵖⵉ ⴳ ⵓⵎⵣⵔⵓⵢ ⴰⵎⴰⵣⵉⵖ.`,
+    'tl6t': `ⵎⵔⵔⴰⴽⵛ ⵜⵜⵡⴰⴱⵏⴰ`, 'tl6p': `ⵢⵓⵙⴻⴼ ⵓ ⵜⴰⵛⴼⵉⵏ ⵢⴻⵔⵔⴰ ⵎⵔⵔⴰⴽⵛ ⴷ ⵜⴰⵎⴰⵏⴰⵖⵜ ⵏ ⵜⴳⴻⵍⴷⵉⵜ ⵏ ⵉⵎⵔⴰⴱⴹⴻⵏ.`,
+    'tl7t': `ⵜⴰⵎⴰⵣⵉⵖⵜ ⵜⵖⵍⴰ ⴷ ⵜⵓⵏⵚⵉⴱⵜ`, 'tl7p': `ⴳ ⵎⵔⵔⵓⴽ (2011) ⴷ ⴷⵣⴰⵢⵔ (2016), ⵜⴰⵎⴰⵣⵉⵖⵜ ⵜⵖⵍⴰ ⴷ ⵜⵓⵜⵍⴰⵢⵜ ⵜⵓⵏⵚⵉⴱⵜ.`,
+    'tl8t': `ⵢⴻⵏⵏⴰⵢⴻⵔ — ⴰⵙⵙ ⵏ ⵡⴰⵡⴰⵍ`, 'tl8p': `ⵢⴻⵏⵏⴰⵢⴻⵔ ⴷ ⴰⵙⵙ ⵏ ⵡⴰⵡⴰⵍ ⴳ ⵎⵔⵔⵓⴽ ⵙⴳ 2024, ⴳ ⴷⵣⴰⵢⵔ ⵙⴳ 2018.`,
+    'sc.k': `<b>02</b> ⵜⵓⵜⵍⴰⵢⵜ ⴷ ⵜⵉⴼⵉⵏⴰⵖ`,
+    'sc.h2': `ⵜⴰⵎⴰⵣⵉⵖⵜ — ⴷ ⵜⵉⴼⵉⵏⴰⵖ ⵏⵏⴰ ⵓⵔ ⵢⴻⵎⵎⵓⵜ.`,
+    'sc.lead': `ⵜⵉⴼⵉⵏⴰⵖ ⴷ ⵜⵉⵔⵔⴰ ⵜⵉⵇⴱⵓⵔⵉⵏ ⵏ ⵉⵎⴰⵣⵉⵖⴻⵏ — ⵜⵉⵔⵔⴰ ⵖⴻⴼ ⵡⴰⵥⵕⵓ ⵙⴳ 2.500 ⵏ ⵉⵙⴳⴳⵯⴰⵙⴻⵏ. ⴰⵙⵙ ⴰⴷ ⵜⵍⴽⵎ ⵖⴻⴼ ⵡⴰⵏⴰⵡⴰⵏ ⴷ ⵜⵉⵍⵉⴼⵓⵏⴻⵏ.`,
+    'sc.chip1': `ⵜⵓⵏⵚⵉⴱⵜ ⴳ ⵎⵔⵔⵓⴽ · 2011`, 'sc.chip2': `ⵜⵓⵏⵚⵉⴱⵜ ⴳ ⴷⵣⴰⵢⵔ · 2016`, 'sc.chip3': `ⵜⵉⴼⵉⵏⴰⵖ ⵜⵉⵎⴰⵢⵏⵓⵜ · 2003`,
+    'sc.p1': `ⵜⴰⵎⴰⵣⵉⵖⵜ ⵏ ⵡⴰⵟⵍⴰⵙ, ⵜⴰⵔⵉⴼⵉⵜ, ⵜⴰⵛⵍⵃⵉⵜ, ⵜⴰⵇⴱⵉⵍⵉⵜ, ⵜⴰⵎⴰⵛⴻⵇ, ⵜⴰⵙⵉⵡⵉⵜ — ⴰⵢⵜ ⵢⴰⵜ ⵏ ⵜⵓⵜⵍⴰⵢⵜ, ⴰⵢⵜ ⵢⴰⵜ ⵏ ⵜⵉⴼⵉⵏⴰⵖ.`,
+    'sc.p2': `ⵉⵙⴽⴽⵉⵍⴻⵏ ⴰⴷ ⴷ ⵓⵍ ⵏⵏⵙ: <strong>ⵣ</strong> ⵢⴰⵣ — ⴰⵎⴰⵜⴰⵔ ⵏ ⵡⴰⵎⴰⵏ ⵉⵍⴻⵍⵍⵉ.`,
+    'tool.h3': `ⴰⵔⴰ ⵢⵉⵙⵎ ⵏⵏⴽ ⵙ ⵜⵉⴼⵉⵏⴰⵖ`, 'tool.p': `ⵙⴳ ⵓⵙⴽⴽⵉⵍ ⴰⵔ ⵡⴰⵙⴽⴽⵉⵍ`,
+    'tool.ph': `ⴰⵔⴰ «ⴰⵎⴰⵣⵉⵖ» — ⵏⴻⵖ ⵢⵉⵙⵎ ⵏⵏⴽ…`, 'tool.copy': `ⴰⵎⵥ ⵉⵙⴽⴽⵉⵍⴻⵏ`,
+    'tz.k': `<b>03</b> ⵜⴰⵎⴰⵣⵖⴰ`,
+    'tz.h2': `ⵙⴳ ⵢⵉⵍ ⵏ ⵓⵜⵔⴰⵎ ⴰⵔ ⵓⵏⵣⵉⵍ.`,
+    'tz.lead': `ⵜⴰⵎⴰⵣⵖⴰ ⵎⴰⵛⵉ ⵜⴰⵎⵓⵔⵜ: ⴰⴽⴰⵍ ⵏ ⵉⵎⴰⵣⵉⵖⴻⵏ ⵙⴳ ⵢⵉⵍ ⵏ ⵓⵜⵔⴰⵎ ⴰⵔ ⵢⵉⵍ ⵏ ⵓⴳⵎⵓⴹ — ⵉⴷⵓⵔⴰⵔ, ⵜⵉⵏⵉⵔⵉ, ⵜⵉⴳⵯⵣⵉⵔⵉⵏ.`,
+    'b1h': `ⵎⵔⵔⵓⴽ`, 'b1p': `ⵉⴷⵓⵔⴰⵔ ⵏ ⵔⵉⴼ ⴷ ⵡⴰⵟⵍⴰⵙ, ⵙⵓⵙ — ⵜⴰⵎⴰⵣⵉⵖⵜ ⵜⵓⵏⵚⵉⴱⵜ ⵙⴳ 2011.`,
+    'b2h': `ⴷⵣⴰⵢⵔ`, 'b2p': `ⵜⴰⵇⴱⵉⵍⵉⵜ, ⵡⴰⵡⵔⴰⵙ, ⵎⵣⴰⴱ ⴷ ⵀⵓⴳⴳⴰⵔ — ⵜⴰⵥⵓⵕⵉ ⵏ ⵜⵡⴰⵍⵜ ⵜⴰⵎⴰⵣⵉⵖⵜ.`,
+    'b3h': `ⵜⵉⵏⵉⵔⵉ ⵏ ⵉⵎⵓⵀⴰⵖ`, 'b3p': `ⵉⵎⵓⵀⴰⵖ — ⴰⵢⵜ ⵏ ⵜⵉⵏⵉⵔⵉ, ⴰⵢⵜ ⵏ ⵜⵉⴼⵉⵏⴰⵖ.`,
+    'b4h': `ⵜⵓⵏⵉⵙ ⴷ ⵍⵉⴱⵢⴰ`, 'b4p': `ⵜⵓⴷⴷⴰⵔ ⵏ ⵎⴰⵜⵎⴰⵜⴰ ⴷ ⴷⵊⵉⵔⴱⴰ, ⵉⴷⵓⵔⴰⵔ ⵏ ⵏⴰⴼⵓⵙⴰ, ⵣⵓⴰⵔⴰ.`,
+    'b5h': `ⵙⵉⵡⴰ · ⵎⵉⵚⵔ`, 'b5p': `ⵙⵉⵡⴰ: ⴰⵎⴰⵣⵉⵖ ⵖⴻⴼ ⵡⴰⴽⴰⵍ ⵏ ⵎⵉⵚⵔ.`,
+    'b6h': `ⵜⵉⴳⵯⵣⵉⵔⵉⵏ`, 'b6p': `ⵉⴳⵡⴰⵏⵛ ⵏ ⵜⵉⴳⵯⵣⵉⵔⵉⵏ — ⵉⵎⴰⵣⵉⵖⴻⵏ ⵏ ⵢⵉⵍ ⵏ ⵓⵜⵔⴰⵎ.`,
+    'b7h': `ⵎⴰⵡⵔⵉⵜⴰⵏⵢⴰ ⴷ ⵉⵎⵎⵓⵜⵜⵉⵢⴻⵏ`, 'b7p': `ⵣⵏⴰⴳⴰ ⵎⴰⵣⴰⵍ ⵜⴻⵍⵍⴰ ⴳ ⵉⴼⵜⴰⵙ; ⵉⵎⵎⵓⵜⵜⵉⵢⴻⵏ ⴳ ⴼⵔⴰⵏⵚⴰ ⴷ ⵙⴱⴰⵏⵢⴰ.`,
+    'cu.k': `<b>04</b> ⵜⴰⴷⵍⵙⴰ`,
+    'cu.h2': `ⵜⴰⵥⵓⵕⵉ, ⵓⵥⴰⵡⴰⴷ ⴷ ⵜⵡⴰⵍⵜ.`,
+    'cu.lead': `ⵜⴰⴷⵍⵙⴰ ⵜⴰⵎⴰⵣⵉⵖⵜ ⴷ ⵜⵓⵜⵍⴰⵢⵜ ⵢⴰⴹⵏⵉⵏ: ⵙ ⵜⵥⵓⵕⵉ ⵏ ⵡⵓⵙⵏⴼⵍ, ⵏ ⵓⵥⵕⵓ ⴷ ⵓⵥⴰⵡⴰⴷ — ⵢⴰⵍ ⵏ ⵜⵖⴰⵡⵙⵜ ⴷ ⴰⵡⴰⵍ.`,
+    'c1h': `ⵙⴻⴽⵙⵓ`, 'c1p': `ⵙⴻⴽⵙⵓ — ⵜⴰⵎⵎⴰ ⵏ ⵉⵎⴰⵣⵉⵖⴻⵏ. ⵢⵓⵏⵉⵙⴽⵓ ⵢⵙ ⵢⵓⵏⵉⵙⴽⵓ ⴳ 2020.`, 'c1t': `ⵢⵓⵏⵉⵙⴽⵓ 2020`,
+    'c2h': `ⴰⵀⵉⴷⵓⵙ ⴷ ⴰⵀⵡⴰⵛ`, 'c2p': `ⵢⴰⵜ ⵜⵔⵡⴰⵟ ⵜⵙⴰⵡⴰⵍ, ⵢⴰⵜ ⵜⵔⵡⴰⵟ ⵜⵔⴰⵔ — ⴷ ⵉⴷⵢⴰⵏⴻⵏ ⵏ ⵡⴰⴷⵔⴰⵔ.`, 'c2t': `ⴰⵟⵍⴰⵙ`,
+    'c3h': `ⵉⵏⵖⵎⵉⵙⴻⵏ`, 'c3p': `ⵉⵏⵖⵎⵉⵙⴻⵏ ⵏ ⵡⴰⵟⵍⴰⵙ ⴷ ⵜⵉⵏⵉⵔⵉ — ⵜⵓⵜⵍⴰⵢⵜ ⵏ ⵡⵓⵙⵏⴼⵍ ⵏ ⵉⵎⴰⵣⵉⵖⴻⵏ.`, 'c3t': `ⵓⵙⵏⴼⵍ`,
+    'c4h': `ⵜⴰⴼⴻⴹⴹⴰ ⴷ ⵜⴰⴱⵣⵉⵎⵜ`, 'c4p': `ⵜⴰⴱⵣⵉⵎⵜ ⴷ ⵜⵉⵖⴰⵡⵙⵉⵡⵉⵏ ⵏ ⵓⴼⵓⵙ ⵏ ⵜⵎⵖⴰⵔⵜ — ⵜⴰⵥⵓⵕⵉ ⵢⵍⵍⴰⵏ ⵙⴳ ⵣⵉⴽⴽ.`, 'c4t': `ⵜⴰⵥⵓⵕⵉ`,
+    'c5h': `ⵓⵥⴰⵡⴰⴷ ⵏ ⵉⵎⵓⵀⴰⵖ`, 'c5p': `ⴰⵥⴰⵡⴰⴷ ⵏ ⵜⵉⵏⵉⵔⵉ — ⵙⴳ ⵉⵅⴰⵎⴻⵏ ⵏ ⵉⵎⵓⵀⴰⵖ ⴰⵔ ⵓⵎⴰⴹⴰⵍ. ⵜⵉⵏⴰⵔⵉⵡⴻⵏ ⴳ ⴳⵔⴰⵎⵉ 2012.`, 'c5t': `ⵓⵥⴰⵡⴰⴷ`,
+    'c6h': `ⵉⵎⴰⵜⴰⵔⴻⵏ`, 'c6p': `ⵣ ⵢⴰⵣ: ⴰⵎⴰⵜⴰⵔ ⵏ ⵡⴰⵎⴰⵏ ⵉⵍⴻⵍⵍⵉ — ⵖⴻⴼ ⵜⵉⵖⵍⵉⵡⵉⵏ ⴷ ⵜⵉⴳⵎⵎⵉ ⵏ ⵜⴰⵎⴰⵣⵖⴰ.`, 'c6t': `ⵉⵎⴰⵜⴰⵔⴻⵏ`,
+    'yn.k': `<b>05</b> ⵢⴻⵏⵏⴰⵢⴻⵔ`,
+    'yn.h2': `<span class="yn-year" id="yr">{y}</span> ⴷ ⴰⵙⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ ⴰⵎⴰⵢⵏⵓ.`,
+    'yn.lead': `ⵢⴻⵏⵏⴰⵢⴻⵔ ⴷ ⴰⵙⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ ⴰⵎⴰⵢⵏⵓ — 12 ⴰⵔ 14 ⵏ ⵢⴰⵏⵏⴰⵢⴻⵔ. ⵜⵉⵡⵊⴰ ⵏ ⵜⴰⵎⴰⵣⵖⴰ ⵜⵙⵙⵉⵏⵜ ⵙⴻⴽⵙⵓ ⴷ ⵜⴰⵣⴰⵔⵜ — ⴷ ⵙⵙⴰⵡⴰⵍⴻⵏⵜ ⴰⵙⵙ ⴰⴷ: ⴰⵙⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ! ⴳ ⴷⵣⴰⵢⵔ ⵙⴳ 2018, ⴳ ⵎⵔⵔⵓⴽ ⵙⴳ 2024.`,
+    'cd.d': `ⵓⵙⵙⴰⵏ`, 'cd.h': `ⵜⵉⵙⵔⴰⴳⵉⵏ`, 'cd.m': `ⵜⵉⵎⵉⵏⵓⵜ`, 'cd.s': `ⵜⵉⵙⵉⴽⵓⵏⵜ`,
+    'yn.next': `ⵢⴻⵏⵏⴰⵢⴻⵔ ⵏ ⵓⵙⴳⴳⵯⴰⵙ — <strong id="ynDate">{d}</strong> · <span class="tf">ⴰⵙⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ!</span>`,
+    'gr.k': `<b>06</b> ⵉⵎⵇⵇⵓⵔⴰ`,
+    'gr.h2': `ⵉⴳⴻⵍⵍⵉⴷⴻⵏ, ⵜⵉⵎⵖⴰⵔⵉⵏ ⴷ ⵉⵎⵓⴽⵔⴰⵏⴻⵏ.`,
+    'gr.lead': `ⵜⵓⵣⵣⴰ ⵏ ⵢⵉⵙⵎⴰⵡⴻⵏ ⵙⴳ 10.000 ⵏ ⵉⵙⴳⴳⵯⴰⵙⴻⵏ — ⵙⴳ ⵏⵓⵎⵉⴷⵢⴰ ⴰⵔ ⵜⵉⵏⵉⵔⵉ ⴷ ⵜⴰⴽⵓⵔⵜ ⵏ ⵓⵎⴰⴹⴰⵍ.`,
+    'e1': `238–148 ⴷⴻⴼⴼⵉⵔ ⵍⵎⵉⵙⵉⵃ`, 'g1p': `ⴰⴳⴻⵍⵍⵉⴷ ⵏ ⵉⵎⵏⴰⵢⴻⵏ — ⵢⵓⵊⵊⴰ ⵏⵓⵎⵉⴷⵢⴰ ⵜⴰⵎⵇⵔⴰⵏⵜ.`,
+    'e2': `ⵜⴰⵙⵓⵜ 4`, 'g2p': `ⵢⵉⵎⵎⴰ ⵏ ⵉⵎⵓⵀⴰⵖ — ⵎⴰⵣⴰⵍ ⵜⴻⵍⵍⴰ ⵜⵥⵓⵕⵉ ⵏⵏⵙ ⴳ ⵀⵓⴳⴳⴰⵔ.`,
+    'e3': `703`, 'g3p': `ⵜⴰⵎⵖⴰⵔⵜ ⵏ ⵡⴰⵡⵔⴰⵙ — ⴷ ⵜⴰⵎⴰⵜⴰⵔⵜ ⵏ ⵓⵎⴻⵏⵖⵉ.`,
+    'e4': `50 ⴷⴻⴼⴼⵉⵔ ⵍⵎⵉⵙⵉⵃ – 23`, 'g4p': `ⴰⴳⴻⵍⵍⵉⴷ ⵉⵙⵙⵏⴻⵏ ⵜⵓⵙⵙⵏⴰ ⴷ ⵜⵉⵔⵔⴰ ⵏ ⵢⵉⵍ.`,
+    'e5': `354–430`, 'g5p': `ⵙⴳ ⵜⴰⴳⴰⵙⵜ — ⴰⵎⵓⴽⵔⴰⵏ ⴳ ⵜⵓⵙⵙⵏⴰ.`,
+    'e6': `1106`, 'g6p': `ⵢⵓⵙⴻⴼ ⵓ ⵜⴰⵛⴼⵉⵏ ⵢⴻⴱⵏⴰ ⵎⵔⵔⴰⴽⵛ.`,
+    'e7': `1949–2020`, 'g7p': `ⵜⴰⵎⵖⴰⵔⵜ ⵏ ⵡⴰⵡⴰⵍ ⴰⵇⴱⵉⵍⵉ — «ⴰ ⴼⴰⴼⴰ ⵉⵏⵓⴼⴰ» ⵢⴻⴽⴽⴰ ⴷ ⵜⵎⴰⵣⵉⵖⵜ ⴰⵔ ⵓⵎⴰⴹⴰⵍ.`,
+    'e8': `ⵙⴳ 1979`, 'g8p': `ⵓⵥⴰⵡⴰⴷ ⵏ ⵜⵉⵏⵉⵔⵉ ⵢⵓⵎⵥ ⴳⵔⴰⵎⵉ.`,
+    'e9': `1972`, 'g9p': `ⵙⴳ ⵜⵡⵊⴰ ⵜⴰⵇⴱⵉⵍⵜ ⴳ ⴼⵔⴰⵏⵚⴰ — ⵢⴻⵜⵜⵡⴰⵙⵙⵏ ⵡⴰⵎⴰⴹⴰⵍ ⵉ ⵜⴰⴽⵓⵔⵜ ⵏⵏⵙ.`,
+    'ft.quote': `ⴰⵎⴰⵣⵉⵖ — <em>ⴰⴼⴳⴰⵏ ⵉⵍⴻⵍⵍⵉ, ⴰⵎⵇⵇⵔⴰⵏ</em>.`,
+    'ft.sub': `ⴰⵎⴰⵣⵉⵖ · ⵉⵎⴰⵣⵉⵖⴻⵏ · ⵜⴰⵎⴰⵣⵉⵖⵜ · ⵜⴰⵎⴰⵣⵖⴰ — ⴽⴽⵓⵥ ⵏ ⵉⵡⴰⵍⵏ, ⵢⴰⵜ ⵏ ⵓⵎⵣⵔⵓⵢ.`,
+    'ft.cred': `ⴰⵙⴻⴱⵜⴻⵔ ⵢⴰⵏ ⵏ HTML — ⴰⵎⵙⴰⵡⴰⵍ ⵉ ⵜⴰⵎⴰⵣⵖⴰ`, 'ft.top': `ⴰⵍⵍⵉ ⵙ ⵜⵣⵡⴰⵔⵜ`,
+    'rail.hint': `ⴰⵣⵓⵣⴻⵔ ⵙ ⵉⴷⵉⵙ →`, 'tool.space': `ⴰⵏⵙⴰ`, 'tool.copied': `ⵜⴰⵏⵎⵉⵔⵜ !`,
+    'ft.flag': `ⴰⵏⴰⵢ ⴰⵎⴰⵣⵉⵖ — ⵉⵍ ⴷ ⵉⴷⵓⵔⴰⵔ ⴷ ⵜⵉⵏⵉⵔⵉ ⴷ ⵢⴰⵣ ⵉⵣⴻⴳⴳⵯⴰⵖ`, 'tool.aria': `ⴰⴹⵕⵉⵚ ⴰⵔ ⵜⵉⴼⵉⵏⴰⵖ`,
+    __desc: `ⵉⵎⴰⵣⵉⵖⴻⵏ ⵏ ⵓⴳⴰⴼⴰ ⵏ ⵜⴰⴼⵔⵉⴽⵜ — ⵜⴰⵎⴰⵣⵉⵖⵜ, ⵜⵉⴼⵉⵏⴰⵖ, ⵜⴰⵎⴰⵣⵖⴰ, ⵢⴻⵏⵏⴰⵢⴻⵔ.`
+  },
+
+  /* ==================== FRANÇAIS ==================== */
+  fr: {
+    __title: `Imazighen ⵣ — Le peuple libre d'Afrique du Nord`,
+    'nav.origins': `Origines`, 'nav.script': `Écriture`, 'nav.tamazgha': `Tamazgha`, 'nav.culture': `Culture`, 'nav.yennayer': `Yennayer`, 'nav.greats': `Figures`, 'nav.cta': `Écrire en tifinagh`,
+    'hero.h1': `Le peuple <em>libre</em> d'Afrique du Nord`,
+    'hero.sub': `Imazighen — les nations autochtones d'Afrique du Nord. Leur langue est le <strong>tamazight</strong>, leur écriture le <strong>tifinagh</strong>, leur patrie la <strong>Tamazgha</strong> : de l'Atlantique à l'oasis de Siwa, du Haut Atlas au cœur du Sahara. <em>Amazigh</em> signifie « un être humain libre et noble ».`,
+    'hero.cta1': `Commencer le voyage ↓`, 'hero.cta2': `&nbsp;Écrire ton nom en tifinagh`,
+    'stat1': `années de présence amazighe en Afrique du Nord`,
+    'stat2': `locuteurs du tamazight — estimations de 25 à 40 millions`,
+    'stat3': `années d'écriture tifinagh, gravées dans la pierre`,
+    'stat4': `pays &amp; îles à travers la Tamazgha`,
+    'or.k': `<b>01</b> Origines`,
+    'or.h2': `Plus vieux que tous les empires qui ont traversé le sable.`,
+    'or.lead': `Phéniciens, Romains, Vandales, Byzantins, Arabes, Français — les routes maritimes et caravanières d'Afrique du Nord ont débarqué vague après vague d'empires sur les rivages amazighs. Les Imazighen sont restés.`,
+    'or.p1': `<strong>Amazigh</strong> (pluriel <strong>Imazighen</strong>) signifie « peuple libre et noble » — un nom porté bien avant que le monde extérieur ne les appelle « Berbères », étiquette empruntée au grec et au latin <em>barbaros</em>. Ils nomment leur immense patrie <strong>Tamazgha</strong> : les oasis du bord du Nil, les chaînes de l'Atlas, les plaines sahariennes et les îles Atlantiques où vivaient jadis les Guanches.`,
+    'or.p2': `Dans l'Antiquité, leurs rois bâtirent la Numidie et la Maurétanie ; des reines comme Dihya tinrent l'Aurès contre les armées de Damas ; des savants nés dans les villes amazighes écrivirent les premières pages de la philosophie chrétienne et musulmane. Et une grande part de ce que le monde appelle « mauresque » — de Marrakech aux artisans de l'Alhambra — fut portée par des épaules amazighes.`,
+    'or.note': `<span class="tf">ⵣ</span> Le yaz du drapeau amazigh incarne l'homme libre. Bleu pour la mer, vert pour les montagnes, jaune pour le désert — et rouge pour le peuple libre au cœur de tout.`,
+    'tl1t': `Un pharaon de sang amazigh`, 'tl1p': `Sheshonq Ier, chef des Mashwesh, monte sur le trône d'Égypte et fonde la XXIIe dynastie — l'époque traditionnelle du calendrier amazigh.`,
+    'tl2t': `Masinissa unifie la Numidie`, 'tl2p': `Après Zama, le roi cavalier des Massyles forge le premier grand royaume amazigh, dans l'actuelle Algérie de l'Est.`,
+    'tl3t': `Juba II, le roi-savant`, 'tl3p': `Rome le couronne roi de Maurétanie ; il répond par des bibliothèques, la géographie et des voyages aux Canaries.`,
+    'tl4t': `Tin Hinan traverse le désert`, 'tl4p': `La matriarche légendaire des Touaregs atteint les monts du Hoggar. Son tombeau monumental à Abalessa se dresse encore.`,
+    'tl5t': `Dihya, reine de l'Aurès`, 'tl5p': `La Kahina — « la voyante » — mène la résistance contre la conquête omeyyade depuis ses forteresses de l'Algérie orientale.`,
+    'tl6t': `Marrakech est fondée`, 'tl6p': `Yusuf ibn Tashfin des Almoravides bâtit la capitale qui régnera du fleuve Sénégal à l'Èbre.`,
+    'tl7t': `Le tamazight devient officiel`, 'tl7p': `La constitution marocaine fait du tamazight une langue officielle de l'État ; l'Algérie suit en 2016.`,
+    'tl8t': `Yennayer, jour férié national`, 'tl8p': `Le Nouvel An amazigh devient jour férié au Maroc, comme en Algérie depuis 2018.`,
+    'sc.k': `<b>02</b> Langue &amp; écriture`,
+    'sc.h2': `Le tamazight — et une écriture qui n'est jamais morte.`,
+    'sc.lead': `Le tifinagh est l'un des plus anciens systèmes d'écriture vivants au monde, issu des inscriptions libyco-berbères gravées dans la pierre nord-africaine il y a plus de deux mille ans. En 2003, l'IRCAM du Maroc a normalisé le néo-tifinagh — et aujourd'hui il court sur les panneaux routiers, les manuels scolaires et les téléphones.`,
+    'sc.chip1': `Officiel au Maroc · 2011`, 'sc.chip2': `Officiel en Algérie · 2016`, 'sc.chip3': `Standard néo-tifinagh · 2003`,
+    'sc.p1': `Tamazight de l'Atlas central, tarifit, tachelhit, kabyle, tamasheq, siwi — le tamazight est moins une langue unique qu'une famille de voix sœurs répandues sur un continent, partageant l'âme d'un même alphabet.`,
+    'sc.p2': `Les lettres ci-dessous en sont l'âme : <strong>ⵣ</strong> <em>yaz</em>, le zigzag de l'homme libre, est devenu l'emblème de tout un peuple.`,
+    'tool.h3': `Écris ton nom en tifinagh`, 'tool.p': `Latin → néo-tifinagh, lettre par lettre.`,
+    'tool.ph': `Essaie « Amazigh » — ou ton nom…`, 'tool.copy': `Copier les glyphes`,
+    'tz.k': `<b>03</b> Tamazgha`,
+    'tz.h2': `De l'Atlantique au Nil.`,
+    'tz.lead': `La Tamazgha n'est pas un État — c'est une toile de montagnes, d'oasis et d'îles-patries tendue sur toute l'Afrique du Nord, sans compter une vaste diaspora en Europe et en Amérique.`,
+    'b1h': `Maroc`, 'b1p': `Le Rif, le Moyen et le Haut Atlas, le Souss — le plus grand peuple amazigh du monde, où le tamazight est langue officielle depuis 2011.`,
+    'b2h': `Algérie`, 'b2p': `La Kabylie, l'Aurès, le M'zab et le Hoggar touareg — le berceau de la plus profonde tradition poétique amazighe.`,
+    'b3h': `Sahel touareg · Mali &amp; Niger`, 'b3p': `Les Kel Tamasheq — les « hommes bleus » aux voiles indigo — gardiens des pistes caravanières et du tifinagh lui-même.`,
+    'b4h': `Tunisie &amp; Libye`, 'b4p': `Les villages troglodytes de Matmata, Djerba, les monts Nafusa et la vieille ville portuaire de Zwara.`,
+    'b5h': `Siwa · Égypte`, 'b5p': `Une île lointaine de tamazight au cœur du désert Libyque, près de l'antique oracle d'Ammon.`,
+    'b6h': `Îles Canaries · Espagne`, 'b6p': `Les Guanches — marins amazighs de l'Atlantique — ont laissé des inscriptions et des toponymes qui survivent encore aujourd'hui.`,
+    'b7h': `Mauritanie &amp; diaspora`, 'b7p': `Le zenaga survit au sud, tandis que des millions d'Imazighen tissent de nouvelles vies en France, en Espagne, aux Pays-Bas et ailleurs.`,
+    'cu.k': `<b>04</b> Culture`,
+    'cu.h2': `Tissage, argent, rythme et bol partagé.`,
+    'cu.lead': `La culture amazighe est une langue matérielle : des signes géométriques tissés dans la laine, martelés dans l'argent, dansés dans le sol — chaque motif une phrase, chaque village son dialecte.`,
+    'c1h': `Couscous`, 'c1p': `Semoule vapeur couronnée de légumes — inscrite par l'UNESCO en 2020 au patrimoine vivant de l'Algérie, de la Mauritanie, du Maroc et de la Tunisie.`, 'c1t': `UNESCO 2020`,
+    'c2h': `Ahidous &amp; Ahwash`, 'c2p': `Les villages de l'Atlas dansent en rangs serrés — une ligne appelle, l'autre répond, et les tambours roulent comme l'orage de la montagne.`, 'c2t': `Atlas`,
+    'c3h': `Tapis &amp; kilims`, 'c3p': `Laine des Beni Ourain, tapisseries des Glaoui, losanges des Zemmour — chaque losange est un mot d'une langue tissée, transmise de mère en fille.`, 'c3t': `Tissage`,
+    'c4h': `Argent &amp; fibules`, 'c4p': `Des fibules triangulaires gravées épinglent la cape à l'épaule ; corail, ambre et khamsa veillent sur qui les porte.`, 'c4t': `Bijoux`,
+    'c5h': `Blues touareg`, 'c5p': `La guitare du désert, des campements au monde entier — Tinariwen a emporté ce son jusqu'à un Grammy pour <em>Tassili</em> en 2012.`, 'c5t': `Musique`,
+    'c6h': `Signes &amp; tatouages`, 'c6p': `ⵣ — le yaz — signifie l'homme libre ; losanges, paumes et zigzags gardent portes, visages et métiers à tisser à travers la Tamazgha.`, 'c6t': `Symboles`,
+    'yn.k': `<b>05</b> Yennayer`,
+    'yn.h2': `L'an <span class="yn-year" id="yr">{y}</span> arrive.`,
+    'yn.lead': `Le Nouvel An amazigh tombe les 12–14 janvier à travers la Tamazgha. Le décompte commence en 950 av. J.-C., quand Sheshonq Ier — un chef amazigh — monta sur le trône d'Égypte. Les familles se réunissent autour d'un couscous aux sept légumes, de figues sèches et de raisins secs ; on laisse volontairement un peu de nourriture pour le lendemain, afin que l'abondance passe dans la nouvelle année. Férié national en Algérie depuis 2018 — au Maroc depuis 2024.`,
+    'cd.d': `jours`, 'cd.h': `heures`, 'cd.m': `minutes`, 'cd.s': `secondes`,
+    'yn.next': `Prochain Yennayer — <strong id="ynDate">{d}</strong> · <span class="tf">ⴰⵙⴻⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ</span> <em>(asaggas amazigh — bonne année amazighe)</em>`,
+    'gr.k': `<b>06</b> Figures`,
+    'gr.h2': `Rois, reines, poètes — et un numéro 10.`,
+    'gr.lead': `Neuf noms sur dix millénaires, des plaines de cavalerie de la Numidie aux feux de camp du Sahara et aux pelouses du football mondial.`,
+    'e1': `c. 238–148 av. J.-C.`, 'g1p': `Roi cavalier qui bâtit la Numidie et combattit avec Rome à Zama.`,
+    'e2': `IVe s.`, 'g2p': `Mère des Touaregs — son tombeau couronne toujours le Hoggar.`,
+    'e3': `m. c. 703`, 'g3p': `Reine de l'Aurès qui défia un empire — et devint une légende.`,
+    'e4': `c. 50 av. J.-C. – 23`, 'g4p': `Roi-savant de Maurétanie, cartographe de l'Atlantique.`,
+    'e5': `354–430`, 'g5p': `Fils de Thagaste, docteur de l'Église, fils de la Numidie.`,
+    'e6': `m. 1106`, 'g6p': `Fondateur almoravide de Marrakech ; régna du Sénégal à l'Èbre.`,
+    'e7': `1949–2020`, 'g7p': `La voix de la Kabylie — « A Vava Inouva » a porté le tamazight sur la scène mondiale.`,
+    'e8': `depuis 1979`, 'g8p': `Blues du désert né dans les campements touaregs, couronné d'un Grammy.`,
+    'e9': `n. 1972`, 'g9p': `Le maestro de La Castellane, élevé dans une famille kabyle.`,
+    'ft.quote': `« Amazigh — <em>un être humain libre et noble</em>. »`,
+    'ft.sub': `Amazigh · Imazighen · Tamazight · Tamazgha — quatre mots, une histoire de dix millénaires.`,
+    'ft.cred': `une ode dans une seule page HTML · les chiffres sont des estimations publiques, variables selon les sources`, 'ft.top': `retour en haut`,
+    'rail.hint': `défilez latéralement →`, 'tool.space': `espace`, 'tool.copied': `Copié — tanmirt !`,
+    'ft.flag': `Drapeau amazigh : bandes bleue, verte et jaune avec un yaz rouge`, 'tool.aria': `Texte à convertir en tifinagh`,
+    __desc: `Imazighen — les nations autochtones d'Afrique du Nord. Tamazight, tifinagh, Tamazgha : histoire, écriture, culture et Yennayer, le Nouvel An amazigh.`
+  },
+
+  /* ==================== العربية ==================== */
+  ar: {
+    __title: `إمازيغن ⵣ — شعوب الحرية في شمال إفريقيا`,
+    'nav.origins': `الأصول`, 'nav.script': `الكتابة`, 'nav.tamazgha': `تامازغا`, 'nav.culture': `الثقافة`, 'nav.yennayer': `ينّاير`, 'nav.greats': `عظماء`, 'nav.cta': `اكتب بالتيفيناغ`,
+    'hero.h1': `الشعبُ <em>الحرّ</em> في شمال إفريقيا`,
+    'hero.sub': `الإمازيغن — شعوب شمال إفريقيا الأصلية. لغتهم <strong>الأمازيغية</strong>، وكتابتهم <strong>تيفيناغ</strong>، ووطنهم <strong>تامازغا</strong>: من المحيط الأطلسي إلى واحة سيوة، من الأطلس الكبير إلى قلب الصحراء. «أمازيغ» تعني: إنسانٌ حرٌّ وكريم.`,
+    'hero.cta1': `ابدأ الرحلة ↓`, 'hero.cta2': `&nbsp;اكتب اسمك بالتيفيناغ`,
+    'stat1': `عام من الحضور الأمازيغي في شمال إفريقيا`,
+    'stat2': `متحدث بالأمازيغية — التقديرات من 25 إلى 40 مليونا`,
+    'stat3': `عام من كتابة تيفيناغ المحفورة في الحجر`,
+    'stat4': `بلداً وجزيراً عبر تامازغا`,
+    'or.k': `<b>01</b> الأصول`,
+    'or.h2': `أقدم من كل إمبراطورية عبرت الرمال.`,
+    'or.lead': `الفينيقيون والرومان والواندال والبيزنطيون والعرب والفرنسيون — جلبت طرق البحر والقوافل في شمال إفريقيا موجة بعد موجة من الإمبراطوريات إلى الشواطئ الأمازيغية. وبقي الإمازيغن.`,
+    'or.p1': `<strong>أمازيغ</strong> (جمعها <strong>إمازيغن</strong>) تعني «الشعب الحرّ النبيل» — اسم حملوه قبل أن يعرفهم العالم الخارجي باسم «البربر»، وهي تسمية مقتبسة من اليونانية واللاتينية <em>بارباروس</em>. يسمّون وطنهم الشاسع <strong>تامازغا</strong>: واحات أطراف النيل، وسلاسل الأطلس، وسهول الصحراء، وجزر الأطلسي التي عاش فيها قنَش قديماً.`,
+    'or.p2': `في القِدم بنى ملوكهم نوميديا وموريتانيا؛ وصدّت ملكات مثل ديهيا جيوش دمشق في جبال الأوراس؛ وكتب علماء وُلدوا في مدن أمازيغية بعض أقدم صفوف الفلسفة المسيحية والإسلامية. وما يعرفه العالم بـ«الموريسكي» — من مراكش إلى صنّاع الحمراء — حُمل على أكتاف أمازيغية.`,
+    'or.note': `<span class="tf">ⵣ</span> الياز في العلم الأمازيغي ترمز إلى الإنسان الحرّ. الأزرق للبحر، والأخضر للجبال، والأصفر للصحراء — والأحمر للشعب الحرّ في قلبها.`,
+    'tl1t': `فرعون من الدم الأمازيغي`, 'tl1p': `ششنق الأول، زعيم قبيلة المشوش، يعتلي عرش مصر ويؤسس الأسرة الثانية والعشرين — وهو العهد التقليدي لبداية التقويم الأمازيغي.`,
+    'tl2t': `ماسينيسا يوحّد نوميديا`, 'tl2p': `بعد معركة زاما، شكّل ملك الفرسان الماسيلّي أول مملكة أمازيغية كبرى في شرق الجزائر اليوم.`,
+    'tl3t': `يوبا الثاني، الملك العالِم`, 'tl3p': `روما جعلته ملكاً على موريتانيا؛ فردّ بالمكتبات والجغرافيا ورحلات إلى الكناري.`,
+    'tl4t': `تين هينان تعبر الصحراء`, 'tl4p': `الجدة الأسطورية للطوارق تصل إلى جبال هقّار. وقبرها الضخم في أباليسا ما زال قائماً.`,
+    'tl5t': `ديهيا، ملكة الأوراس`, 'tl5p': `الكاهنة — «العرّافة» — تقود المقاومة ضد الفتح الأموي من معاقلها في شرق الجزائر.`,
+    'tl6t': `تأسيس مراكش`, 'tl6p': `يوسف بن تاشفين من المرابطين يبني العاصمة التي حكمت من نهر السنغال إلى نهر إبرة.`,
+    'tl7t': `الأمازيغية تصبح رسمية`, 'tl7p': `دستور المغرب يجعل الأمازيغية لغة رسمية للدولة؛ وتلتزمها الجزائر في 2016.`,
+    'tl8t': `ينّاير عطلة وطنية`, 'tl8p': `رأس السنة الأمازيغية تصبح عطلة رسمية في المغرب، كما في الجزائر منذ 2018.`,
+    'sc.k': `<b>02</b> اللغة والكتابة`,
+    'sc.h2': `الأمازيغية — وكتابةٌ لم تمت يوماً.`,
+    'sc.lead': `تيفيناغ من أقدم الكتابات الحية على وجه الأرض، وتحدر من نقوش ليبيية-أمازيغية حُفرت في صخور شمال إفريقيا قبل أكثر من ألفي عام. وفي 2003 قنّس معهد IRCAM المغربي «التيفيناغ الجديد» — وهي اليوم على لافتات الطرق والكتب المدرسية والهواتف.`,
+    'sc.chip1': `رسمية في المغرب · 2011`, 'sc.chip2': `رسمية في الجزائر · 2016`, 'sc.chip3': `معيار التيفيناغ الجديد · 2003`,
+    'sc.p1': `الأمازيغية الوسطى، والريفية، والتاشلحيت، والقبيلية، والتمشق، والسيوية — الأمازيغية أقرب إلى عائلة أصوات شقيقة موزعة على قارة كاملة منها إلى لغة واحدة، وجميعها تشترك في روح أبجدية واحدة.`,
+    'sc.p2': `الحروف أدناه هي روحها: <strong>ⵣ</strong> <em>ياز</em> — زغزغة الإنسان الحرّ — صارت رمزاً لشعب بأكمله.`,
+    'tool.h3': `اكتب اسمك بالتيفيناغ`, 'tool.p': `لاتيني ← تيفيناغ جديد، حرفاً بحرف.`,
+    'tool.ph': `جرّب «Amazigh» — أو اسمك…`, 'tool.copy': `انسخ الحروف`,
+    'tz.k': `<b>03</b> تامازغا`,
+    'tz.h2': `من الأطلسي إلى النيل.`,
+    'tz.lead': `تامازغا ليست دولة — بل شبكة من الجبال والواحات والجزر موطناً، ممدودة عبر شمال إفريقيا كلها، إضافة إلى شتات واسع في أوروبا والأمريكتين.`,
+    'b1h': `المغرب`, 'b1p': `الريف والأطلس المتوسط والأطلس الكبير والسوس — أكبر تجمع أمازيغي على الأرض، حيث الأمازيغية لغة رسمية منذ 2011.`,
+    'b2h': `الجزائر`, 'b2p': `القبائل والأوراس ومزاب وهقّار الطوارقي — موطن أعمق تقليد شعري أمازيغي.`,
+    'b3h': `ساحل الطوارق · مالي والنيجر`, 'b3p': `كل تمشق — «الشعب الأزرق» بأوشحته النيلية — حرّاس طرق القوافل وحرّاس تيفيناغ نفسها.`,
+    'b4h': `تونس وليبيا`, 'b4p': `قرى ماتماتة المنحوتة في الصخر، وجربة، وجبال نفوزة، ومدينة زوارة الساحلية القديمة.`,
+    'b5h': `سيوة · مصر`, 'b5p': `جزيرة أمازيغية بعيدة في عمق الصحراء الغربية، بجوار مزار آمون القديم.`,
+    'b6h': `جزر الكناري · إسبانيا`, 'b6p': `الغوانش — البحّارة الأمازيغ في الأطلسي — تركوا نقوشاً وأسماء أماكن ما تزال حية حتى اليوم.`,
+    'b7h': `موريتانيا والشتات`, 'b7p': `الزناغية ما زالت حية في الجنوب، بينما ينسج ملايين الإمازيغن حياة جديدة في فرنسا وإسبانيا وهولندا وما وراء.`,
+    'cu.k': `<b>04</b> الثقافة`,
+    'cu.h2': `نسيجٌ وفضّةٌ وإيقاعٌ وطبقُ المشاركة.`,
+    'cu.lead': `الثقافة الأمازيغية لغة مادية: علامات هندسية منسوجة في الصوف، مطروقة في الفضّة، مُرقّصة في الأرض — كل نقشة جملة، وكل قرية لها لهجتها.`,
+    'c1h': `الكسكس`, 'c1p': `سميدة مبخّرة متوجة بالخضر — سُجّلت في اليونسكو 2020 تراثاً حياً للجزائر وموريتانيا والمغرب وتونس.`, 'c1t': `يونسكو 2020`,
+    'c2h': `أهيدوس وأوّاش`, 'c2p': `قرى الأطلس ترقص في صفوف متلاصقة — صف ينادي وصف يجيب، والطبول تجري كرعد الجبل.`, 'c2t': `الأطلس`,
+    'c3h': `الزرابي والكليمات`, 'c3p': `صوف بني ورين، ونسج كلاوي، ومعين زمور — كل معين كلمة في لغة منسوجة توارثتها الأمهات والبنات.`, 'c3t': `نسيج`,
+    'c4h': `الفضة والدبابيس`, 'c4p': `دبابيس مثلثة منقوشة تثبّت العباءة عند الكتف؛ والمرجان والعنبر والخمسة يحرسون صاحبها.`, 'c4t': `حلي`,
+    'c5h': `بلوز الطوارق`, 'c5p': `غيتار الصحراء من المخيمات إلى العالم — تيناريون أوصلت هذا الصوت إلى غرامي عن <em>تسيلي</em> 2012.`, 'c5t': `موسيقى`,
+    'c6h': `العلامات والوشم`, 'c6p': `ⵣ — الياز — ترمز للإنسان الحرّ؛ والمعينات والكفوف والزغزغات تحرس الأبواب والوجوه والمناسج عبر تامازغا.`, 'c6t': `رموز`,
+    'yn.k': `<b>05</b> ينّاير`,
+    'yn.h2': `العام <span class="yn-year" id="yr">{y}</span> قادم.`,
+    'yn.lead': `يصادف رأس السنة الأمازيغي 12–14 يناير عبر تامازغا. ويبدأ العدّ سنة 950 ق.م حين اعتلى ششنق الأول — زعيم أمازيغي — عرش مصر. تجتمع العائلات حول كسكس بسبع خضر وتين مجفف وزبيب؛ ويُترك بعض الطعام عمداً للغد، ليحمل الوفرة إلى العام الجديد. عطلة وطنية في الجزائر منذ 2018 — وفي المغرب منذ 2024.`,
+    'cd.d': `أيام`, 'cd.h': `ساعات`, 'cd.m': `دقائق`, 'cd.s': `ثوان`,
+    'yn.next': `ينّاير القادم — <strong id="ynDate">{d}</strong> · <span class="tf">ⴰⵙⴻⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ</span> <em>(سنة أمازيغية سعيدة)</em>`,
+    'gr.k': `<b>06</b> عظماء`,
+    'gr.h2': `ملوك وملكات وشعراء — ورقم 10.`,
+    'gr.lead': `تسعة أسماء عبر عشرة آلاف سنة، من سهول فرسان نوميديا إلى مخيمات الصحراء وملاعب كرة القدم العالمية.`,
+    'e1': `نحو 238–148 ق.م`, 'g1p': `ملك الفرسان الذي بنى نوميديا وقاتل مع روما في زاما.`,
+    'e2': `القرن 4 م`, 'g2p': `أم الطوارق — قبرها ما يزال يعلو هقّار.`,
+    'e3': `ت. نحو 703`, 'g3p': `ملكة الأوراس التي تحدت إمبراطورية — وصارت أسطورة.`,
+    'e4': `نحو 50 ق.م – 23 م`, 'g4p': `الملك العالِم لموريتانيا، رسّاخ الأطلسي.`,
+    'e5': `354–430`, 'g5p': `ابن تاغاست، وأستاذ الكنيسة، وابن نوميديا.`,
+    'e6': `ت. 1106`, 'g6p': `المؤسس المرابطي لمراكش؛ حكم من السنغال إلى إبرة.`,
+    'e7': `1949–2020`, 'g7p': `صوت القبائل — «آ فاوا إينوفا» حملت الأمازيغية إلى المسارح العالمية.`,
+    'e8': `منذ 1979`, 'g8p': `بلوز الصحراء الحائز على غرامي، وُلد في مخيمات الطوارق.`,
+    'e9': `م. 1972`, 'g9p': `المايسترو من لا كاستيلان، ترعرع في عائلة قبيلية.`,
+    'ft.quote': `«أمازيغ — <em>إنسانٌ حرٌّ نبيل</em>.»`,
+    'ft.sub': `أمازيغ · إمازيغن · تامازيت · تامازغا — أربع كلمات، وحكاية من عشرة آلاف سنة.`,
+    'ft.cred': `قصيدة في صفحة HTML واحدة · الأرقام تقديرات عامة تختلف باختلاف المصادر`, 'ft.top': `العودة للأعلى`,
+    'rail.hint': `مرّر جانبياً ←`, 'tool.space': `مسافة`, 'tool.copied': `تم النسخ — تنميرت!`,
+    'ft.flag': `العلم الأمازيغي: أشرطة زرقاء وخضراء وصفراء مع رمز الياز الأحمر`, 'tool.aria': `نص لتحويله إلى تيفيناغ`,
+    __desc: `الإمازيغن — شعوب شمال إفريقيا الأصلية. الأمازيغية وتيفيناغ وتامازغا: تاريخ وكتابة وثقافة وينّاير، رأس السنة الأمازيغية.`
+  },
+
+  /* ==================== ESPAÑOL ==================== */
+  es: {
+    __title: `Imazighen ⵣ — El pueblo libre del norte de África`,
+    'nav.origins': `Orígenes`, 'nav.script': `Escritura`, 'nav.tamazgha': `Tamazgha`, 'nav.culture': `Cultura`, 'nav.yennayer': `Yennayer`, 'nav.greats': `Grandes`, 'nav.cta': `Escribe en tifinagh`,
+    'hero.h1': `El pueblo <em>libre</em> del norte de África`,
+    'hero.sub': `Imazighen — las naciones indígenas del norte de África. Su lengua es el <strong>tamazight</strong>, su escritura el <strong>tifinagh</strong>, su hogar la <strong>Tamazgha</strong>: del Atlántico al oasis de Siwa, del Alto Atlas a lo profundo del Sáhara. <em>Amazigh</em> significa «un ser humano libre y noble».`,
+    'hero.cta1': `Empieza el viaje ↓`, 'hero.cta2': `&nbsp;Escribe tu nombre en tifinagh`,
+    'stat1': `años de presencia amazigh en el norte de África`,
+    'stat2': `hablantes de tamazight — las estimaciones van de 25 a 40 millones`,
+    'stat3': `años de escritura tifinagh, grabada en piedra`,
+    'stat4': `países e islas a lo largo de Tamazgha`,
+    'or.k': `<b>01</b> Orígenes`,
+    'or.h2': `Más viejo que todo imperio que cruzó la arena.`,
+    'or.lead': `Fenicios, romanos, vándalos, bizantinos, árabes, franceses — las rutas marítimas y caravaneras del norte de África trajeron oleada tras oleada de imperios a las costas amazigh. Los Imazighen permanecieron.`,
+    'or.p1': `<strong>Amazigh</strong> (plural <strong>Imazighen</strong>) significa «pueblo libre y noble» — un nombre que llevaban mucho antes de que el mundo exterior los llamara «bereberes», etiqueta tomada del griego y el latín <em>barbaros</em>. Llaman a su enorme patria <strong>Tamazgha</strong>: los oasis a la orilla del Nilo, las cordilleras del Atlas, las llanuras saharianas y las islas atlánticas donde vivieron los guanches.`,
+    'or.p2': `En la Antigüedad sus reyes construyeron Numidia y Mauritania; reinas como Dihya sostuvieron el Aurès contra los ejércitos de Damasco; sabios nacidos en ciudades amazigh escribieron algunas de las primeras páginas de la filosofía cristiana e islámica. Y gran parte de lo que el mundo llama «morisco» — de Marrakech a los artesanos de la Alhambra — se apoyó en hombros amazigh.`,
+    'or.note': `<span class="tf">ⵣ</span> El yaz de la bandera amazigh representa al hombre libre. Azul para el mar, verde para las montañas, amarillo para el desierto — y rojo para el pueblo libre en el corazón de todos ellos.`,
+    'tl1t': `Un faraón de sangre amazigh`, 'tl1p': `Sheshonq I, jefe de los mashwesh, sube al trono de Egipto y funda la XXII dinastía — la época tradicional del calendario amazigh.`,
+    'tl2t': `Masinisa une Numidia`, 'tl2p': `Tras Zama, el rey de la caballería de los masilios forja el primer gran reino amazigh, en el este de la actual Argelia.`,
+    'tl3t': `Juba II, el rey sabio`, 'tl3p': `Roma lo corona rey de Mauritania; él responde con bibliotecas, geografía y viajes a Canarias.`,
+    'tl4t': `Tin Hinan cruza el desierto`, 'tl4p': `La matriarca legendaria de los tuareg llega a las montañas del Hoggar. Su tumba monumental en Abalessa sigue en pie.`,
+    'tl5t': `Dihya, reina del Aurès`, 'tl5p': `La Kahina — «la vidente» — dirige la resistencia contra la conquista omeya desde sus fortines del este argelino.`,
+    'tl6t': `Se funda Marrakech`, 'tl6p': `Yusuf ibn Tashfin, de los almorávides, levanta la capital que gobernará del río Senegal al Ebro.`,
+    'tl7t': `El tamazight se vuelve oficial`, 'tl7p': `La constitución marroquí nombra el tamazight lengua oficial del Estado; Argelia lo sigue en 2016.`,
+    'tl8t': `Yennayer, fiesta nacional`, 'tl8p': `El Año Nuevo amazigh se vuelve festivo en Marruecos, como en Argelia desde 2018.`,
+    'sc.k': `<b>02</b> Lengua y escritura`,
+    'sc.h2': `Tamazight — y una escritura que nunca murió.`,
+    'sc.lead': `El tifinagh es uno de los sistemas de escritura vivos más antiguos de la Tierra, descendiente de las inscripciones líbico-bereberes grabadas en piedra norteafricana hace más de dos mil años. En 2003, el instituto IRCAM de Marruecos estandarizó el neo-tifinagh — y hoy corre por carteles, libros escolares y teléfonos.`,
+    'sc.chip1': `Oficial en Marruecos · 2011`, 'sc.chip2': `Oficial en Argelia · 2016`, 'sc.chip3': `Estándar neo-tifinagh · 2003`,
+    'sc.p1': `Tamazight del Atlas central, tarifit, tashelhit, cabilio, tamasheq, siwi — el tamazight es menos una lengua única que una familia de voces hermanas repartidas por un continente, todas con el alma de un mismo alfabeto.`,
+    'sc.p2': `Las letras de abajo son su alma: <strong>ⵣ</strong> <em>yaz</em>, el zigzag del hombre libre, se volvió el emblema de todo un pueblo.`,
+    'tool.h3': `Escribe tu nombre en tifinagh`, 'tool.p': `Latín → neo-tifinagh, letra a letra.`,
+    'tool.ph': `Prueba «Amazigh» — o tu nombre…`, 'tool.copy': `Copiar los glifos`,
+    'tz.k': `<b>03</b> Tamazgha`,
+    'tz.h2': `Del Atlántico al Nilo.`,
+    'tz.lead': `Tamazgha no es un Estado — es una red de montañas, oasis e islas-hogar tendida por todo el norte de África, más una diáspora amplia en Europa y América.`,
+    'b1h': `Marruecos`, 'b1p': `El Rif, el Atlas Medio y el Alto, el Sus — la mayor población amazigh del planeta, donde el tamazight es oficial desde 2011.`,
+    'b2h': `Argelia`, 'b2p': `Cabilia, Aurès, M'zab y el Hoggar tuareg — cuna de la más profunda tradición poética amazigh.`,
+    'b3h': `Sahel tuareg · Malí y Níger`, 'b3p': `Los kel tamasheq — el «pueblo azul» de velos índigo — guardianes de las rutas caravaneras y del propio tifinagh.`,
+    'b4h': `Túnez y Libia`, 'b4p': `Las aldeas trogloditas de Matmata, Djerba, las montañas Nafusa y la antigua villa portuaria de Zwara.`,
+    'b5h': `Siwa · Egipto`, 'b5p': `Una isla lejana de tamazight en lo profundo del desierto Occidental, junto al antiguo oráculo de Amón.`,
+    'b6h': `Canarias · España`, 'b6p': `Los guanches — navegantes amazigh del Atlántico — dejaron inscripciones y topónimos que sobreviven hasta hoy.`,
+    'b7h': `Mauritania y la diáspora`, 'b7p': `El zenaga sobrevive en el sur, mientras millones de imazighen tejen vidas nuevas en Francia, España, Países Bajos y más allá.`,
+    'cu.k': `<b>04</b> Cultura`,
+    'cu.h2': `Tejido, plata, ritmo y el bol compartido.`,
+    'cu.lead': `La cultura amazigh es una lengua material: signos geométricos tejidos en lana, martillados en plata, bailados en el suelo — cada motivo una frase, cada aldea su dialecto.`,
+    'c1h': `Cuscús`, 'c1p': `Sémola al vapor coronada de verduras — inscrita por la UNESCO en 2020 como patrimonio vivo de Argelia, Mauritania, Marruecos y Túnez.`, 'c1t': `UNESCO 2020`,
+    'c2h': `Ahidous y Ahwash`, 'c2p': `Las aldeas del Atlas bailan en filas apretadas — una línea llama, otra responde, y los tambores ruedan como trueno de montaña.`, 'c2t': `Atlas`,
+    'c3h': `Alfombras y kilims`, 'c3p': `Lana de los Beni Ourain, tapices Glaoui, rombos de los Zemmour — cada rombo es una palabra de una lengua tejida, pasada de madre a hija.`, 'c3t': `Tejido`,
+    'c4h': `Plata y fíbulas`, 'c4p': `Fíbulas triangulares grabadas fijan la capa en el hombro; coral, ámbar y la jamsa velan por quien las lleva.`, 'c4t': `Joyería`,
+    'c5h': `Blues tuareg`, 'c5p': `La guitarra del desierto, de los campamentos al mundo — Tinariwen llevó ese sonido a un Grammy con <em>Tassili</em> en 2012.`, 'c5t': `Música`,
+    'c6h': `Signos y tatuajes`, 'c6p': `ⵣ — el yaz — representa al hombre libre; rombos, palmas y zigzags guardan puertas, rostros y telares por toda Tamazgha.`, 'c6t': `Símbolos`,
+    'yn.k': `<b>05</b> Yennayer`,
+    'yn.h2': `El año <span class="yn-year" id="yr">{y}</span> se acerca.`,
+    'yn.lead': `El Año Nuevo amazigh cae del 12 al 14 de enero por toda Tamazgha. La cuenta empieza en el 950 a. C., cuando Sheshonq I — un jefe amazigh — subió al trono de Egipto. Las familias se reúnen alrededor de cuscús con siete verduras, higos secos y pasas; algo de comida se deja a propósito para el día siguiente, para que la abundancia cruce al año nuevo. Fiesta nacional en Argelia desde 2018 — en Marruecos desde 2024.`,
+    'cd.d': `días`, 'cd.h': `horas`, 'cd.m': `minutos`, 'cd.s': `segundos`,
+    'yn.next': `Próximo Yennayer — <strong id="ynDate">{d}</strong> · <span class="tf">ⴰⵙⴻⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ</span> <em>(asaggas amazigh — feliz año amazigh)</em>`,
+    'gr.k': `<b>06</b> Grandes`,
+    'gr.h2': `Reyes, reinas, poetas — y un 10.`,
+    'gr.lead': `Nueve nombres en diez milenios, desde las llanuras de caballería de Numidia hasta las hogueras del Sáhara y las canchas del fútbol mundial.`,
+    'e1': `c. 238–148 a. C.`, 'g1p': `Rey de la caballería que construyó Numidia y luchó con Roma en Zama.`,
+    'e2': `s. IV d. C.`, 'g2p': `Madre de los tuareg — su tumba aún corona el Hoggar.`,
+    'e3': `m. c. 703`, 'g3p': `Reina del Aurès que desafió a un imperio — y se volvió leyenda.`,
+    'e4': `c. 50 a. C. – 23 d. C.`, 'g4p': `Rey sabio de Mauritania, cartógrafo del Atlántico.`,
+    'e5': `354–430`, 'g5p': `Hijo de Tagaste, doctor de la Iglesia, hijo de Numidia.`,
+    'e6': `m. 1106`, 'g6p': `Fundador almorávide de Marrakech; gobernó del Senegal al Ebro.`,
+    'e7': `1949–2020`, 'g7p': `La voz de Cabilia — «A Vava Inouva» llevó el tamazight a la escena mundial.`,
+    'e8': `desde 1979`, 'g8p': `Blues del desierto ganador de un Grammy, nacido en campamentos tuareg.`,
+    'e9': `n. 1972`, 'g9p': `El maestro de La Castellane, criado en una familia cabila.`,
+    'ft.quote': `«Amazigh — <em>un ser humano libre y noble</em>.»`,
+    'ft.sub': `Amazigh · Imazighen · Tamazight · Tamazgha — cuatro palabras, una historia de diez milenios.`,
+    'ft.cred': `una oda en una sola página HTML · las cifras son estimaciones públicas y varían según la fuente`, 'ft.top': `volver arriba`,
+    'rail.hint': `desliza a un lado →`, 'tool.space': `espacio`, 'tool.copied': `Copiado — ¡tanmirt!`,
+    'ft.flag': `Bandera amazigh: bandas azul, verde y amarilla con un yaz rojo`, 'tool.aria': `Texto para convertir a tifinagh`,
+    __desc: `Imazighen — las naciones indígenas del norte de África. Tamazight, tifinagh, Tamazgha: historia, escritura, cultura y Yennayer, el Año Nuevo amazigh.`
+  },
+
+  /* ==================== TÜRKÇE ==================== */
+  tr: {
+    __title: `İmazigilen ⵣ — Kuzey Afrika'nın Özgür Halkı`,
+    'nav.origins': `Kökenler`, 'nav.script': `Yazı`, 'nav.tamazgha': `Tamazgha`, 'nav.culture': `Kültür`, 'nav.yennayer': `Yennayer`, 'nav.greats': `Ünlüler`, 'nav.cta': `Tifinagh ile yaz`,
+    'hero.h1': `Kuzey Afrika'nın <em>özgür</em> halkı`,
+    'hero.sub': `İmazigilen — Kuzey Afrika'nın yerli halkları. Dilleri <strong>Tamazight</strong>, yazıları <strong>Tifinagh</strong>, yurtları <strong>Tamazgha</strong>: Atlas Okyanusu'ndan Siva vahasına, Yüksek Atlas'tan Sahra'nın derinliklerine. <em>Amazigh</em>, 'özgür ve soylu bir insan' demektir.`,
+    'hero.cta1': `Yolculuğa başla ↓`, 'hero.cta2': `&nbsp;Adını Tifinagh ile yaz`,
+    'stat1': `yıl — Kuzey Afrika'daki Amazigh varlığı`,
+    'stat2': `Tamazight konuşanı — tahminler 25M ile 40M arasında`,
+    'stat3': `yıl — taşa kazınmış Tifinagh yazısı`,
+    'stat4': `ülke ve ada — Tamazgha boyunca`,
+    'or.k': `<b>01</b> Kökenler`,
+    'or.h2': `Kumu geçen her imparatorluktan daha eski.`,
+    'or.lead': `Fenikeliler, Romalılar, Vandallar, Bizanslılar, Araplar, Fransızlar — Kuzey Afrika'nın deniz ve kervan yolları Amazigh kıyılarına dalgalar halinde imparatorluk getirdi. İmazigilen kaldı.`,
+    'or.p1': `<strong>Amazigh</strong> (çoğulu <strong>Imazighen</strong>) 'özgür ve soylu halk' demektir — dış dünya onlara Yunanca ve Latince <em>barbaros</em>'tan türeyen 'Berberi' etiketiyle tanımadan çok önce taşıdıkları bir ad. Uzun yurtlarına <strong>Tamazgha</strong> derler: Nil kıyısındaki vahalar, Atlas dağları, Sahra ovaları ve Guançelerin bir zamanlar yaşadığı Atlas adaları.`,
+    'or.p2': `Antik çağda kralları Numidia ile Mauretania'yı kurdu; Dihya gibi kraliçeler Aurès dağlarını Şam ordularına karşı tuttu; Amazigh kasabalarında doğan bilginler Hristiyan ve İslam felsefesinin en eski sayfalarını yazdı. Ve dünyanın 'Moro' dediği şeyin büyük bölümü — Marakeş'ten Alhambra'nın ustalarına — Amazigh omuzlarında taşındı.`,
+    'or.note': `<span class="tf">ⵣ</span> Amazigh bayrağındaki yaz özgür insanı simgeler. Deniz için mavi, dağlar için yeşil, çöl için sarı — ve hepsinin kalbindeki özgür halk için kırmızı.`,
+    'tl1t': `Amazigh kanlı bir firavun`, 'tl1p': `Mashwesh boyunun reisi Sheshonq I Mısır tahtına çıkar ve 22. Hanedanı kurar — Amazigh takviminin geleneksel başlangıcı.`,
+    'tl2t': `Masinissa Numidia'yı birleştirir`, 'tl2p': `Zama'dan sonra Massylii süvari kralı, bugünkü doğu Cezayir'de ilk büyük Amazigh krallığını kurar.`,
+    'tl3t': `Juba II, bilgin kral`, 'tl3p': `Roma onu Mauretania kralı ilan eder; o ise kütüphaneler, coğrafya ve Kanarya seferleriyle karşılık verir.`,
+    'tl4t': `Tin Hinan çölü aşar`, 'tl4p': `Tuareglerin efsanevi anası Hoggar dağlarına ulaşır. Abalessa'daki anıt mezarı hâlâ ayaktadır.`,
+    'tl5t': `Dihya, Aurès kraliçesi`, 'tl5p': `Kahina — 'kâhin kadın' — doğu Cezayir'deki kalelerinden Emevi fethine direnişi yönetir.`,
+    'tl6t': `Marakeş kurulur`, 'tl6p': `Murabıtlardan Yusuf ibn Tashfin, Senegal Nehri'nden Ebro'ya hükmedecek başkenti kurar.`,
+    'tl7t': `Tamazight resmî dil olur`, 'tl7p': `Fas anayasası Tamazight'i devletin resmî dili yapar; Cezayir 2016'da izler.`,
+    'tl8t': `Yennayer resmî tatil olur`, 'tl8p': `Amazigh Yılı, 2018'den beri Cezayir'de olduğu gibi Fas'ta da resmî tatil ilan edilir.`,
+    'sc.k': `<b>02</b> Dil ve yazı`,
+    'sc.h2': `Tamazight — ve hiç ölmeyen bir yazı.`,
+    'sc.lead': `Tifinagh, Dünya'nın en eski yaşayan yazı sistemlerinden biridir; iki binden fazla yıl önce Kuzey Afrika taşına kazınmış Libyco-Berberi yazıtlarından türer. 2003'te Fas'ın IRCAM enstitüsü Neo-Tifinagh'ı standardize etti — bugün yol tabelalarında, ders kitaplarında ve telefonlarda dolaşıyor.`,
+    'sc.chip1': `Fas'ta resmî · 2011`, 'sc.chip2': `Cezayir'de resmî · 2016`, 'sc.chip3': `Neo-Tifinagh standardı · 2003`,
+    'sc.p1': `Orta Atlas Tamazight'ı, Tarifit, Tachelhit, Kabilce, Tamasheq, Siwi — Tamazight tek bir dilden çok, bir kıtaya yayılmış kız kardeş seslerin ailesidir; hepsi tek bir alfabenin ruhunu paylaşır.`,
+    'sc.p2': `Aşağıdaki harfler o ruhtur: <strong>ⵣ</strong> <em>yaz</em> — özgür insanın zikzaka — bütün bir halkın simgesi oldu.`,
+    'tool.h3': `Adını Tifinagh ile yaz`, 'tool.p': `Latince → Neo-Tifinagh, harf harf.`,
+    'tool.ph': `'Amazigh' dene — ya da kendi adın…`, 'tool.copy': `Glifleri kopyala`,
+    'tz.k': `<b>03</b> Tamazgha`,
+    'tz.h2': `Atlas Okyanusu'ndan Nil'e.`,
+    'tz.lead': `Tamazgha bir devlet değildir — bütün Kuzey Afrika'ya gerilmiş, dağların, vahaların ve adaların yurt ağıdır; üstüne Avrupa ve Amerika'da geniş bir diaspora.`,
+    'b1h': `Fas`, 'b1p': `Rif, Orta ve Yüksek Atlas, Souss — Dünya'nın en büyük Amazigh nüfusu; Tamazight 2011'den beri resmî dil.`,
+    'b2h': `Cezayir`, 'b2p': `Kabilia, Aurès, M'zab ve Tuareg Hoggar'ı — en derin Amazigh şiir geleneğinin yuvası.`,
+    'b3h': `Tuareg Sahel · Mali ve Nijer`, 'b3p': `Kel Tamasheq — çivit renkli örtülerin 'mavi halkı' — kervan yollarının ve Tifinagh'ın kendisinin bekçisi.`,
+    'b4h': `Tunus ve Libya`, 'b4p': `Matmata'nın kaya oyuğu köyleri, Djerba, Nafusa dağları ve eski liman kasabası Zwara.`,
+    'b5h': `Siwa · Mısır`, 'b5p': `Batı Çölünün derinliklerinde uzak bir Tamazight adası; antik Amon kehanetinin yanında.`,
+    'b6h': `Kanarya Adaları · İspanya`, 'b6p': `Guançeler — Atlas'ın Amazigh denizcileri — bugün bile yaşayan yazıtlar ve yer adları bıraktı.`,
+    'b7h': `Moritanya ve diaspora`, 'b7p': `Zenaga güneyde yaşıyor; milyonlarca Imazighen ise Fransa'da, İspanya'da, Hollanda'da ve ötesinde yeni hayatlar dokuyor.`,
+    'cu.k': `<b>04</b> Kültür`,
+    'cu.h2': `Dokuma, gümüş, ritim ve paylaşılan çanak.`,
+    'cu.lead': `Amazigh kültürü maddi bir dildir: yüne dokunan, gümüşe dövilen, toprağa dans edilen geometrik işaretler — her desen bir cümle, her köy kendi lehçesi.`,
+    'c1h': `Kuskus`, 'c1p': `Sebzelerle taçlanmış buğulanmış irmik — 2020'de UNESCO tarafından Cezayir, Moritanya, Fas ve Tunus'un yaşayan mirası olarak yazıldı.`, 'c1t': `UNESCO 2020`,
+    'c2h': `Ahidous ve Ahwash`, 'c2p': `Atlas köyleri sımsıkı saflarla dans eder — bir saf çağırır, bir saf cevap verir ve davullar dağ gurultusu gibi gümbürder.`, 'c2t': `Atlas`,
+    'c3h': `Halılar ve kilimler`, 'c3p': `Beni Ourain yünü, Glaoui duvar halıları, Zemmour eşkenar dörtgenleri — her eşkenar dörtgen, anneden kıza geçen dokuma dilin bir kelimesidir.`, 'c3t': `Dokuma`,
+    'c4h': `Gümüş ve fibula`, 'c4p': `Kazınmış üçgen fibula pelerini omuza tutar; mercan, kehribar ve hamsa taşıyanı gözetir.`, 'c4t': `Takı`,
+    'c5h': `Tuareg blüsü`, 'c5p': `Çöl gitarı kamplardan dünyaya taşındı — Tinariwen bu sesi 2012'de <em>Tassili</em> ile Grammy'ye taşıdı.`, 'c5t': `Müzik`,
+    'c6h': `İşaretler ve dövmeler`, 'c6p': `ⵣ — yaz — özgür insanı temsil eder; eşkenar dörtgenler, avuçlar ve zikzaklar Tamazgha'da kapıları, yüzleri ve dokuma tezgâhlarını korur.`, 'c6t': `Simgeler`,
+    'yn.k': `<b>05</b> Yennayer`,
+    'yn.h2': `<span class="yn-year" id="yr">{y}</span> yılı geliyor.`,
+    'yn.lead': `Amazigh Yılı, Tamazgha'nın dört bir yanında 12–14 Ocak'a denk gelir. Sayı, Amazigh reisi Sheshonq I'in Mısır tahtına çıktığı MÖ 950'de başlar. Aileler yedi sebzeli kuskus, kuru incir ve üzüm etrafında toplanır; biraz yiyecek bilerek yarına bırakılır ki bereket yeni yıla taşinsin. Cezayir'de 2018'den — Fas'ta 2024'ten beri resmî tatildir.`,
+    'cd.d': `gün`, 'cd.h': `saat`, 'cd.m': `dakika`, 'cd.s': `saniye`,
+    'yn.next': `Gelecek Yennayer — <strong id="ynDate">{d}</strong> · <span class="tf">ⴰⵙⴻⴳⴳⵯⴰⵙ ⴰⵎⴰⵣⵉⵖ</span> <em>(asaggas amazigh — mutlu Amazigh yılı)</em>`,
+    'gr.k': `<b>06</b> Ünlüler`,
+    'gr.h2': `Krallar, kraliçeler, ozanlar — ve bir numara 10.`,
+    'gr.lead': `On bin yıldan dokuz ad; Numidia'nın süvari ovalarından Sahra kamp ateşlerine ve dünya futbolunun sahalarına.`,
+    'e1': `MÖ c. 238–148`, 'g1p': `Numidia'yı kuran ve Zama'da Roma'yla at süren süvari kralı.`,
+    'e2': `MS 4. yüzyıl`, 'g2p': `Tuareglerin annesi — mezarı hâlâ Hoggar'ı taçlandırır.`,
+    'e3': `m. c. 703`, 'g3p': `Bir imparatorluğa meydan okuyan Aurès kraliçesi — ve bir efsaneye dönüşen.`,
+    'e4': `MÖ c. 50 – MS 23`, 'g4p': `Mauretania'nın bilgin kralı, Atlas'ın haritacısı.`,
+    'e5': `354–430`, 'g5p': `Thagaste'nin oğlu, Kilise doktoru, Numidia'nın evladı.`,
+    'e6': `m. 1106`, 'g6p': `Marakeş'in Murabıt kurucusu; Senegal'den Ebro'ya hükmetti.`,
+    'e7': `1949–2020`, 'g7p': `Kabilia'nın sesi — 'A Vava Inouva' Tamazight'i dünya sahnesine taşıdı.`,
+    'e8': `1979'dan beri`, 'g8p': `Tuareg kamplarında doğan, Grammy ödüllü çöl blüsü.`,
+    'e9': `d. 1972`, 'g9p': `La Castellane'nin ustası, Kabil bir ailede büyüdü.`,
+    'ft.quote': `'Amazigh — <em>özgür ve soylu bir insan</em>.'`,
+    'ft.sub': `Amazigh · Imazighen · Tamazight · Tamazgha — dört kelime, on bin yıllık bir hikâye.`,
+    'ft.cred': `tek sayfalık bir HTML kasidesi · rakamlar kamuya açık tahminlerdir ve kaynağa göre değişir`, 'ft.top': `başa dön`,
+    'rail.hint': `yana kaydır →`, 'tool.space': `boşluk`, 'tool.copied': `Kopyalandı — tanmirt!`,
+    'ft.flag': `Amazigh bayrağı: mavi, yeşil ve sarı şeritler, kırmızı yaz simgesi`, 'tool.aria': `Tifinagh'a dönüştürülecek metin`,
+    __desc: `İmazigilen — Kuzey Afrika'nın yerli halkları. Tamazight, Tifinagh, Tamazgha: tarih, yazı, kültür ve Yennayer — Amazigh Yılı.`
+  }
+  };
+
+  const yearStr  = () => target.getFullYear() + 950;
+  const dateStr  = loc => target.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+
+  const apply = lang => {
+    const pack = DICT[lang] || DICT.en;
+    const L = LANGS[lang] || LANGS.en;
+    CUR = pack;
+    $$('[data-i18n]').forEach(el => {
+      const v = pack[el.dataset.i18n];
+      if (v !== undefined) el.innerHTML = v.replace(/{y}/g, yearStr()).replace(/{d}/g, dateStr(L.loc));
+    });
+    $$('[data-i18n-ph]').forEach(el => {
+      const v = pack[el.dataset.i18nPh];
+      if (v !== undefined) el.placeholder = v;
+    });
+    document.documentElement.lang = L.html;
+    document.documentElement.dir = L.dir;
+    document.title = pack['__title'];
+    const md = document.querySelector('meta[name="description"]');
+    if (md && pack['__desc']) md.setAttribute('content', pack['__desc']);
+    $$('[data-i18n-aria]').forEach(el => {
+      const v = pack[el.dataset.i18nAria];
+      if (v) el.setAttribute('aria-label', v);
+    });
+    document.body.classList.toggle('lang-zgh', lang === 'tmz');
+    document.body.classList.toggle('lang-ar', lang === 'ar');
+    const cur = $('#langCur'); if (cur) cur.textContent = L.short;
+    $$('#langMenu button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    try { localStorage.setItem('imz-lang', lang); } catch (e) {}
+  };
+
+  const switchTo = lang => {
+    document.body.classList.add('lang-switching');
+    setTimeout(() => {
+      apply(lang);
+      requestAnimationFrame(() => setTimeout(() => document.body.classList.remove('lang-switching'), 80));
+    }, 200);
+  };
+
+  /* language dropdown */
+  const langBox = $('#langBox'), langBtn = $('#langBtn');
+  langBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    langBox.classList.toggle('open');
+    langBtn.setAttribute('aria-expanded', langBox.classList.contains('open'));
+  });
+  $$('#langMenu button').forEach(b => b.addEventListener('click', () => {
+    langBox.classList.remove('open');
+    switchTo(b.dataset.lang);
+  }));
+  document.addEventListener('click', e => { if (!langBox.contains(e.target)) langBox.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') langBox.classList.remove('open'); });
+
+  /* active section in the nav */
+  const secIO = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) {
+      $$('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }
+  }, { rootMargin: '-42% 0px -52% 0px' });
+  $$('.sec, .hero').forEach(s => { if (s.id) secIO.observe(s); });
+
+  /* pick the starting voice */
+  let initLang = 'en';
+  try {
+    const saved = localStorage.getItem('imz-lang');
+    if (saved && DICT[saved]) initLang = saved;
+    else {
+      const nav2 = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      if (['fr', 'ar', 'es', 'tr'].includes(nav2)) initLang = nav2;
+    }
+  } catch (e) {}
+  apply(initLang);
+})();
+</script>
+</body>
+</html>
